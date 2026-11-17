@@ -18,3 +18,5 @@ MonoBehaviour:
   <MaxHealth>k__BackingField: 900
   <Defense>k__BackingField: 40
   <Speed>k__BackingField: 110
+  <Attack>k__BackingField: 0
+  <BasicAttack>k__BackingField: {fileID: 11400000, guid: b4b31f29d24c4f84ad3a1c06f729c301, type: 2}
