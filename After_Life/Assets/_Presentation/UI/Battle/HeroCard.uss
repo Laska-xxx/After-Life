@@ -1,0 +1,36 @@
+:root {
+}
+
+#health-bar .unity-progress-bar__progress {
+    background-color: rgb(168, 25, 25);
+    top: 0;
+    bottom: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+}
+
+#health-bar .unity-progress-bar__background {
+    background-color: rgb(65, 65, 65);
+}
+#health-bar .unity-progress-bar__container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+}
+
+#health-bar .unity-progress-bar__background {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+}

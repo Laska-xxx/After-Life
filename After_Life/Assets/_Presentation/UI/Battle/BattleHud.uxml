@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Template name="HeroCard" src="project://database/Assets/_Presentation/UI/Battle/HeroCard.uxml?fileID=9197481963319205126&amp;guid=14adfd305651be5448db416ee55f907a&amp;type=3#HeroCard"/>
+    <Style src="project://database/Assets/_Presentation/UI/Battle/BattleHud.uss?fileID=7433441132597879392&amp;guid=c43b390fb894e734088fa6137f648cb2&amp;type=3#BattleHud"/>
+    <ui:VisualElement name="screen">
+        <ui:VisualElement name="battle-header">
+            <ui:VisualElement name="turn-panel" class="panel">
+                <ui:Label text="Очередь ходов" class="section-title"/>
+                <ui:VisualElement name="turn-queue">
+                    <ui:Label name="current-turn" text="Мальчик" class="turn-entry current-turn"/>
+                    <ui:Label text="Школьница" class="turn-entry"/>
+                    <ui:Label text="Харон" class="turn-entry"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="boss-panel" class="panel">
+                <ui:Label name="boss-name" text="Харон" class="section-title"/>
+                <ui:ProgressBar name="boss-health-bar" low-value="0" high-value="100" value="100" title="HP - / -"/>
+                <ui:Label name="boss-intent" text=""/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="battle-footer">
+            <ui:VisualElement name="action-panel" class="panel">
+                <ui:Label name="battle-prompt" text="Выберите действие"/>
+                <ui:VisualElement name="battle-buttons">
+                    <ui:Button name="attack-button" text="Атака"/>
+                    <ui:Button name="ability-button" text="Навыки" enabled="false"/>
+                    <ui:Button name="item-button" text="Предметы" enabled="false"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="team-container">
+                <ui:Instance template="HeroCard" name="hero-boy"/>
+                <ui:Instance template="HeroCard" name="hero-schoolgirl"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

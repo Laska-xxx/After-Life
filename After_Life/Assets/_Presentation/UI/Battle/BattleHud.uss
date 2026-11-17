@@ -1,0 +1,86 @@
+#screen {
+    flex-grow: 1;
+    justify-content: space-between;
+    padding: 30px;
+    color: rgb(240, 237, 225);
+    font-size: 22px;
+}
+#battle-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.panel {
+    background-color: rgba(28, 30, 32, 0.94);
+    border-width: 2px;
+    border-color: rgb(145, 139, 122);
+    border-radius: 4px;
+    padding: 16px;
+}
+.section-title {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+#turn-queue { flex-direction: row; }
+.turn-entry {
+    padding: 10px 18px;
+    margin-right: 10px;
+    background-color: rgb(62, 65, 68);
+}
+.current-turn {
+    background-color: rgb(107, 91, 54);
+    border-width: 2px;
+    border-color: rgb(224, 192, 115);
+}
+#boss-panel { width: 480px; }
+#boss-health-bar { height: 32px; }
+#boss-health-bar .unity-progress-bar__container,
+#boss-health-bar .unity-progress-bar__background {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+}
+#boss-health-bar .unity-progress-bar__background {
+    background-color: rgb(65, 65, 65);
+}
+#boss-health-bar .unity-progress-bar__progress {
+    background-color: rgb(168, 25, 25);
+    top: 0;
+    bottom: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+}
+#action-panel {
+    align-self: flex-start;
+    margin-bottom: 20px;
+}
+#battle-prompt { margin-bottom: 10px; }
+#battle-buttons, #team-container { flex-direction: row; }
+#team-container {
+    flex-shrink: 0;
+    align-items: flex-start;
+}
+#team-container > TemplateContainer {
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: auto;
+}
+#battle-buttons Button {
+    width: 180px;
+    height: 54px;
+    margin: 0 12px 0 0;
+    background-color: rgb(63, 66, 69);
+    border-width: 2px;
+    border-color: rgb(145, 139, 122);
+    color: rgb(240, 237, 225);
+    font-size: 22px;
+}
+#battle-buttons Button:hover { background-color: rgb(90, 84, 65); }
+#battle-buttons Button:focus { border-color: rgb(224, 192, 115); }
+#battle-buttons Button:disabled { opacity: 0.4; }
