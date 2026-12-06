@@ -1,0 +1,5 @@
+{
+    "name": "AfterLife.Battle.Presentation",
+    "rootNamespace": "Features.Battle.Presentation",
+    "references": ["AfterLife.Battle.Model", "AfterLife.Battle.Data", "AfterLife.Battle.Runtime", "Zenject"]
+}

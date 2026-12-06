@@ -1,0 +1,5 @@
+{
+    "name": "AfterLife.Installers",
+    "rootNamespace": "Installers",
+    "references": ["AfterLife.Battle.Model", "AfterLife.Battle.Data", "AfterLife.Battle.Runtime", "Zenject"]
+}

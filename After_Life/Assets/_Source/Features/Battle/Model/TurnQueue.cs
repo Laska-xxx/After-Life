@@ -51,5 +51,28 @@ namespace Features.Battle.Model
                 }
             }
         }
+
+        public IReadOnlyList<BattleUnit> GetUpcoming(int count)
+        {
+            if (count < 0)
+                throw new ArgumentOutOfRangeException(nameof(count));
+
+            var upcoming = new List<BattleUnit>();
+            if (!_units.Any(unit => unit.IsAlive))
+                return upcoming;
+
+            int index = _nextIndex;
+            while (upcoming.Count < count)
+            {
+                if (index == _units.Length)
+                    index = 0;
+
+                var unit = _units[index++];
+                if (unit.IsAlive)
+                    upcoming.Add(unit);
+            }
+
+            return upcoming;
+        }
     }
 }

@@ -6,7 +6,7 @@ namespace Features.Battle.Model
 {
     public class BattleModel
     {
-        public readonly BattleUnit[] _units;
+        private readonly BattleUnit[] _units;
 
         public IReadOnlyList<BattleUnit> Units { get; }
         public bool HeroesDefeated =>

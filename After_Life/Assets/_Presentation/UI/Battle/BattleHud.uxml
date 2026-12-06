@@ -15,6 +15,7 @@
                 <ui:Label name="boss-name" text="Харон" class="section-title"/>
                 <ui:ProgressBar name="boss-health-bar" low-value="0" high-value="100" value="100" title="HP - / -"/>
                 <ui:Label name="boss-intent" text=""/>
+                <ui:VisualElement name="enemy-targets" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="battle-footer">
@@ -24,7 +25,10 @@
                     <ui:Button name="attack-button" text="Атака"/>
                     <ui:Button name="ability-button" text="Навыки" enabled="false"/>
                     <ui:Button name="item-button" text="Предметы" enabled="false"/>
+                    <ui:Button name="cancel-button" text="Отмена" style="display: none;"/>
+                    <ui:Button name="restart-button" text="Заново" style="display: none;"/>
                 </ui:VisualElement>
+                <ui:Label name="battle-log" />
             </ui:VisualElement>
             <ui:VisualElement name="team-container">
                 <ui:Instance template="HeroCard" name="hero-boy"/>

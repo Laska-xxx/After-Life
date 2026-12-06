@@ -84,3 +84,17 @@
 #battle-buttons Button:hover { background-color: rgb(90, 84, 65); }
 #battle-buttons Button:focus { border-color: rgb(224, 192, 115); }
 #battle-buttons Button:disabled { opacity: 0.4; }
+
+#battle-log {
+    margin-top: 12px;
+    font-size: 18px;
+    white-space: normal;
+}
+#enemy-targets Button {
+    height: 48px;
+    margin-top: 12px;
+    font-size: 20px;
+}
+.defeated-hero {
+    opacity: 0.4;
+}
