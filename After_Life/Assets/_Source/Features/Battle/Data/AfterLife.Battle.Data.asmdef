@@ -1,7 +1,0 @@
-{
-    "name": "AfterLife.Battle.Data",
-    "rootNamespace": "Features.Battle.Data",
-    "references": [
-        "AfterLife.Battle.Model"
-    ]
-}

@@ -1,0 +1,5 @@
+{
+    "name": "AfterLife.Core",
+    "rootNamespace": "Core",
+    "references": ["Unity.InputSystem"]
+}

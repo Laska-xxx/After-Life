@@ -1,0 +1,5 @@
+{
+    "name": "AfterLife.Installers",
+    "rootNamespace": "Core",
+    "references": ["AfterLife.Core", "AfterLife.Battle", "AfterLife.Player", "Zenject"]
+}

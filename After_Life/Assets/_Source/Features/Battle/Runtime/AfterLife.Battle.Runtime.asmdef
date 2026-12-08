@@ -1,5 +1,0 @@
-{
-    "name": "AfterLife.Battle.Runtime",
-    "rootNamespace": "Features.Battle.Runtime",
-    "references": ["AfterLife.Battle.Model", "AfterLife.Battle.Data"]
-}
