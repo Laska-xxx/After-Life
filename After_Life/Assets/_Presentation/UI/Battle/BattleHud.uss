@@ -84,6 +84,7 @@
 #battle-buttons Button:hover { background-color: rgb(90, 84, 65); }
 #battle-buttons Button:focus { border-color: rgb(224, 192, 115); }
 #battle-buttons Button:disabled { opacity: 0.4; }
+#battle-buttons #continue-button { width: 260px; }
 
 #battle-log {
     margin-top: 12px;

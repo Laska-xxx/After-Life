@@ -26,7 +26,7 @@
                     <ui:Button name="ability-button" text="Навыки" enabled="false"/>
                     <ui:Button name="item-button" text="Предметы" enabled="false"/>
                     <ui:Button name="cancel-button" text="Отмена" style="display: none;"/>
-                    <ui:Button name="restart-button" text="Заново" style="display: none;"/>
+                    <ui:Button name="continue-button" text="Продолжить" style="display: none;"/>
                 </ui:VisualElement>
                 <ui:Label name="battle-log" />
             </ui:VisualElement>

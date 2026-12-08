@@ -1,17 +1,22 @@
 using Battle.Data;
 using Battle;
-using UnityEngine;
 using Zenject;
 
 namespace Core
 {
     public class BattleSceneInstaller : MonoInstaller
     {
-        [SerializeField] private UnitConfigSO[] participants;
+        private EncounterConfigSO _encounter;
+
+        [Inject]
+        private void Init(EncounterConfigSO encounter)
+        {
+            _encounter = encounter;
+        }
 
         public override void InstallBindings()
         {
-            var controller = new BattleController(participants, new DamageCalculator(), new System.Random());
+            var controller = new BattleController(_encounter.Participants, new DamageCalculator(), new System.Random());
             Container.Bind<BattleController>().FromInstance(controller).AsSingle();
         }
     }

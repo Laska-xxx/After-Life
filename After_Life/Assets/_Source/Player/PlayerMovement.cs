@@ -146,6 +146,17 @@ namespace Player
             _agent.velocity = Vector3.zero;
         }
 
+        public bool TeleportTo(Vector3 position, Quaternion rotation)
+        {
+            StopMovement();
+            if (!_agent.Warp(position))
+                return false;
+
+            graphics.rotation = rotation;
+            _previousPosition = transform.position;
+            return true;
+        }
+
         private Vector2 ReadMovement()
         {
             if (_inputReader.GameInput == null || _inputReader.CurrentActionMapType != ActionMapType.Player)

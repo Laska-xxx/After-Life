@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using Battle;
+using Cysharp.Threading.Tasks;
+using Gameplay;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
@@ -13,27 +15,28 @@ namespace UI
         [SerializeField] private VisualTreeAsset heroCardTemplate;
 
         private BattleController _controller;
+        private GameModeManager _gameModeManager;
         private VisualElement _root;
         private readonly Dictionary<BattleUnit, VisualElement> _cards = new Dictionary<BattleUnit, VisualElement>();
         private readonly Dictionary<BattleUnit, Button> _targets = new Dictionary<BattleUnit, Button>();
         private BattleModel _displayedModel;
         private Button _attack;
         private Button _cancel;
-        private Button _restart;
+        private Button _continue;
         private bool _initialized;
         private bool _connected;
 
         [Inject]
-        private void Init(BattleController controller)
+        private void Init(BattleController controller, GameModeManager gameModeManager)
         {
             _controller = controller;
+            _gameModeManager = gameModeManager;
         }
 
         private void Start()
         {
             _initialized = true;
             Connect();
-            _controller.StartBattle();
         }
 
         private void OnEnable()
@@ -50,7 +53,7 @@ namespace UI
             _controller.Changed -= Render;
             _attack.clicked -= OnAttack;
             _cancel.clicked -= OnCancel;
-            _restart.clicked -= OnRestart;
+            _continue.clicked -= OnContinue;
             _connected = false;
         }
 
@@ -61,10 +64,10 @@ namespace UI
             _root = GetComponent<UIDocument>().rootVisualElement;
             _attack = _root.Q<Button>("attack-button");
             _cancel = _root.Q<Button>("cancel-button");
-            _restart = _root.Q<Button>("restart-button");
+            _continue = _root.Q<Button>("continue-button");
             _attack.clicked += OnAttack;
             _cancel.clicked += OnCancel;
-            _restart.clicked += OnRestart;
+            _continue.clicked += OnContinue;
             _controller.Changed += Render;
             _displayedModel = null;
             _connected = true;
@@ -74,7 +77,7 @@ namespace UI
 
         private void OnAttack() => _controller.ChooseAttack();
         private void OnCancel() => _controller.CancelTargetSelection();
-        private void OnRestart() => _controller.StartBattle();
+        private void OnContinue() => _gameModeManager.ReturnToExploration().Forget();
 
         private void BuildParticipants()
         {
@@ -148,7 +151,8 @@ namespace UI
             bool finished = _controller.Phase == BattlePhase.Finished;
             _attack.SetEnabled(_controller.Phase == BattlePhase.ChoosingAction);
             _cancel.style.display = _controller.Phase == BattlePhase.ChoosingTarget ? DisplayStyle.Flex : DisplayStyle.None;
-            _restart.style.display = finished ? DisplayStyle.Flex : DisplayStyle.None;
+            _continue.style.display = finished ? DisplayStyle.Flex : DisplayStyle.None;
+            _continue.text = _controller.Model.EnemiesDefeated ? "Продолжить" : "В начало локации";
             string prompt = finished
                 ? (_controller.Model.EnemiesDefeated ? "Победа!" : "Поражение")
                 : $"Ход: {_controller.GetConfig(_controller.CurrentUnit).DisplayName} · Цикл {_controller.Cycle}";
