@@ -15,3 +15,8 @@ MonoBehaviour:
   <BaseSpeed>k__BackingField: 4
   <StickDeadzone>k__BackingField: 0.2
   <RotationSpeed>k__BackingField: 540
+  <GroundMask>k__BackingField:
+    serializedVersion: 2
+    m_Bits: 64
+  <StoppingDistance>k__BackingField: 0.1
+  <TargetSampleDistance>k__BackingField: 0.5

@@ -1,5 +1,5 @@
 {
     "name": "AfterLife.Player",
     "rootNamespace": "Player",
-    "references": ["AfterLife.Core", "Unity.InputSystem", "Zenject"]
+    "references": ["AfterLife.Core", "Unity.InputSystem", "UnityEngine.UI", "Zenject"]
 }

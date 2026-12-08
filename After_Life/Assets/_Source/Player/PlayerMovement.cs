@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using Core;
 using Player.Data;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using Zenject;
@@ -17,7 +19,10 @@ namespace Player
         private MovementSettingsSO _settings;
         private Camera _movementCamera;
         private NavMeshAgent _agent;
+        private NavMeshPath _path;
         private Vector3 _previousPosition;
+        private bool _hasMoveTarget;
+        private readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
 
         [Inject]
         private void Init(InputReader input, MovementSettingsSO settings, Camera movementCamera)
@@ -26,7 +31,9 @@ namespace Player
             _settings = settings;
             _movementCamera = movementCamera;
             _agent = GetComponent<NavMeshAgent>();
+            _path = new NavMeshPath();
             _agent.speed = settings.BaseSpeed;
+            _agent.stoppingDistance = settings.StoppingDistance;
             _agent.updateRotation = false;
             _agent.updateUpAxis = false;
 
@@ -44,11 +51,7 @@ namespace Player
 
         private void OnDisable()
         {
-            if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh)
-            {
-                _agent.ResetPath();
-                _agent.velocity = Vector3.zero;
-            }
+            StopMovement();
         }
 
         private void Update()
@@ -56,7 +59,39 @@ namespace Player
             if (_inputReader == null || !_agent.isActiveAndEnabled || !_agent.isOnNavMesh)
                 return;
 
+            if (_inputReader.GameInput == null || _inputReader.CurrentActionMapType != ActionMapType.Player)
+            {
+                StopMovement();
+                return;
+            }
+
             var movement = ReadMovement();
+            if (movement.sqrMagnitude > 0f)
+            {
+                if (_hasMoveTarget)
+                    StopMovement();
+
+                Move(movement);
+                return;
+            }
+
+            if (_inputReader.GameInput.Player.MoveToPoint.WasPressedThisFrame() && TrySetMoveTarget())
+                return;
+
+            if (_hasMoveTarget)
+            {
+                if (!_agent.pathPending && (!_agent.hasPath || _agent.pathStatus != NavMeshPathStatus.PathComplete ||
+                    _agent.remainingDistance <= _agent.stoppingDistance + 0.01f))
+                    StopMovement();
+
+                return;
+            }
+
+            _agent.velocity = Vector3.zero;
+        }
+
+        private void Move(Vector2 movement)
+        {
             var forward = Vector3.ProjectOnPlane(_movementCamera.transform.forward, Vector3.up);
             if (forward.sqrMagnitude < 0.001f)
                 forward = Vector3.ProjectOnPlane(_movementCamera.transform.up, Vector3.up);
@@ -66,6 +101,49 @@ namespace Player
 
             // Прямое управление скоростью сохраняет ограничения NavMesh и сразу останавливает агента.
             _agent.velocity = direction * _settings.BaseSpeed;
+        }
+
+        private bool TrySetMoveTarget()
+        {
+            var screenPosition = _inputReader.GameInput.Player.PointerPosition.ReadValue<Vector2>();
+            if (!_movementCamera.pixelRect.Contains(screenPosition) || IsPointerOverUI(screenPosition))
+                return false;
+
+            var ray = _movementCamera.ScreenPointToRay(screenPosition);
+            if (!Physics.Raycast(ray, out var hit, Mathf.Infinity, _settings.GroundMask, QueryTriggerInteraction.Ignore))
+                return false;
+
+            if (!NavMesh.SamplePosition(hit.point, out var navHit, _settings.TargetSampleDistance, _agent.areaMask))
+                return false;
+
+            if (!_agent.CalculatePath(navHit.position, _path) || _path.status != NavMeshPathStatus.PathComplete)
+                return false;
+
+            _agent.velocity = Vector3.zero;
+            _agent.speed = _settings.BaseSpeed;
+            _hasMoveTarget = _agent.SetPath(_path);
+            return _hasMoveTarget;
+        }
+
+        private bool IsPointerOverUI(Vector2 screenPosition)
+        {
+            if (EventSystem.current == null)
+                return false;
+
+            var pointer = new PointerEventData(EventSystem.current) { position = screenPosition };
+            _uiHits.Clear();
+            EventSystem.current.RaycastAll(pointer, _uiHits);
+            return _uiHits.Count > 0;
+        }
+
+        private void StopMovement()
+        {
+            _hasMoveTarget = false;
+            if (_agent == null || !_agent.isActiveAndEnabled || !_agent.isOnNavMesh)
+                return;
+
+            _agent.ResetPath();
+            _agent.velocity = Vector3.zero;
         }
 
         private Vector2 ReadMovement()
