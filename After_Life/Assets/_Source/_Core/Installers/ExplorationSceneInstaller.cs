@@ -1,7 +1,9 @@
+using Battle.Data;
 using Dialogue;
 using Gameplay;
 using Player;
 using Player.Data;
+using Party;
 using UnityEngine;
 using Zenject;
 
@@ -13,6 +15,7 @@ namespace Core
         [SerializeField] private Camera movementCamera;
         [SerializeField] private GameModeManager gameModeManager;
         [SerializeField] private PlayerInteractor playerInteractor;
+        [SerializeField] private UnitConfigSO startingHero;
 
         public override void InstallBindings()
         {
@@ -22,6 +25,7 @@ namespace Core
             Container.Bind<GameModeManager>().FromInstance(gameModeManager).AsSingle();
             Container.Bind<DialogueController>().AsSingle();
             Container.Bind<PlayerInteractor>().FromInstance(playerInteractor).AsSingle();
+            Container.Bind<PartyService>().FromInstance(new PartyService(startingHero)).AsSingle();
         }
     }
 }

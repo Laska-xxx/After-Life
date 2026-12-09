@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0502c0573ffbd24aa415babe3cc530a, type: 3}
   m_Name: CharonEncounter
   m_EditorClassIdentifier: AfterLife.Battle::Battle.Data.EncounterConfigSO
-  <Participants>k__BackingField:
-  - {fileID: 11400000, guid: 25337f22c19b4644bd91140eed39f2b9, type: 2}
-  - {fileID: 11400000, guid: 366f7effb11a4b8e8e9e509b88bd5521, type: 2}
+  <Enemies>k__BackingField:
   - {fileID: 11400000, guid: 8454ea68582d43f3986da44bd6581ede, type: 2}
+  <Boss>k__BackingField: {fileID: 11400000, guid: 8454ea68582d43f3986da44bd6581ede, type: 2}

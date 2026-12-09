@@ -1,5 +1,5 @@
 {
     "name": "AfterLife.NPC",
     "rootNamespace": "NPC",
-    "references": ["AfterLife.Core", "AfterLife.Dialogue", "AfterLife.Gameplay", "Zenject"]
+    "references": ["AfterLife.Core", "AfterLife.Dialogue", "AfterLife.Gameplay", "AfterLife.Battle", "AfterLife.Party", "Zenject"]
 }

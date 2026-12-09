@@ -1,0 +1,5 @@
+{
+    "name": "AfterLife.Party",
+    "rootNamespace": "Party",
+    "references": ["AfterLife.Battle"]
+}

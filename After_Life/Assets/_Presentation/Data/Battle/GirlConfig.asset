@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: AfterLife.Battle::Battle.Data.UnitConfigSO
   <DisplayName>k__BackingField: Школьница
   <Portrait>k__BackingField: {fileID: 0}
+  <VisualPrefab>k__BackingField: {fileID: 4104826297725160939, guid: 416504f3342f0db4989e91fc6037962d, type: 3}
   <Team>k__BackingField: 0
   <MaxHealth>k__BackingField: 850
   <Defense>k__BackingField: 30

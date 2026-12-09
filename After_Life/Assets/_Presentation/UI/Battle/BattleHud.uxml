@@ -12,9 +12,12 @@
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="boss-panel" class="panel">
-                <ui:Label name="boss-name" text="Харон" class="section-title"/>
-                <ui:ProgressBar name="boss-health-bar" low-value="0" high-value="100" value="100" title="HP - / -"/>
-                <ui:Label name="boss-intent" text=""/>
+                <ui:Label name="enemy-title" text="Противники" class="section-title" style="display: none;"/>
+                <ui:VisualElement name="boss-info">
+                    <ui:Label name="boss-name" text="Харон" class="section-title"/>
+                    <ui:ProgressBar name="boss-health-bar" low-value="0" high-value="100" value="100" title="HP - / -"/>
+                    <ui:Label name="boss-intent" text=""/>
+                </ui:VisualElement>
                 <ui:VisualElement name="enemy-targets" />
             </ui:VisualElement>
         </ui:VisualElement>

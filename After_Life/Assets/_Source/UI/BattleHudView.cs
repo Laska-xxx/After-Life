@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Battle;
+using Battle.Data;
 using Cysharp.Threading.Tasks;
 using Gameplay;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace UI
 
         private BattleController _controller;
         private GameModeManager _gameModeManager;
+        private EncounterConfigSO _encounter;
         private VisualElement _root;
         private readonly Dictionary<BattleUnit, VisualElement> _cards = new Dictionary<BattleUnit, VisualElement>();
         private readonly Dictionary<BattleUnit, Button> _targets = new Dictionary<BattleUnit, Button>();
@@ -27,10 +29,11 @@ namespace UI
         private bool _connected;
 
         [Inject]
-        private void Init(BattleController controller, GameModeManager gameModeManager)
+        private void Init(BattleController controller, GameModeManager gameModeManager, EncounterConfigSO encounter)
         {
             _controller = controller;
             _gameModeManager = gameModeManager;
+            _encounter = encounter;
         }
 
         private void Start()
@@ -130,9 +133,15 @@ namespace UI
                 SetHealth(pair.Value.Q<ProgressBar>("health-bar"), unit);
             }
 
-            var boss = _controller.Model.Units.First(unit => unit.Team == BattleTeam.Enemies);
-            _root.Q<Label>("boss-name").text = _controller.GetConfig(boss).DisplayName;
-            SetHealth(_root.Q<ProgressBar>("boss-health-bar"), boss);
+            var boss = _controller.Model.Units.FirstOrDefault(unit => unit.Team == BattleTeam.Enemies &&
+                _controller.GetConfig(unit) == _encounter.Boss);
+            _root.Q("boss-info").style.display = boss != null ? DisplayStyle.Flex : DisplayStyle.None;
+            _root.Q("enemy-title").style.display = boss == null ? DisplayStyle.Flex : DisplayStyle.None;
+            if (boss != null)
+            {
+                _root.Q<Label>("boss-name").text = _controller.GetConfig(boss).DisplayName;
+                SetHealth(_root.Q<ProgressBar>("boss-health-bar"), boss);
+            }
             foreach (var pair in _targets)
             {
                 pair.Value.text = $"{_controller.GetConfig(pair.Key).DisplayName} · {pair.Key.CurrentHealth}/{pair.Key.MaxHealth}";
