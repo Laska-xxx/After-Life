@@ -1,5 +1,5 @@
 {
     "name": "AfterLife.Gameplay",
     "rootNamespace": "Gameplay",
-    "references": ["AfterLife.Core", "AfterLife.Battle", "AfterLife.Player", "Unity.Cinemachine", "UniTask", "Zenject"]
+    "references": ["AfterLife.Core", "AfterLife.Battle", "AfterLife.Player", "AfterLife.Dialogue", "Unity.Cinemachine", "UniTask", "Zenject"]
 }

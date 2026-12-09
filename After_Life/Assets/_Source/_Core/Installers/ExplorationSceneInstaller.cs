@@ -1,4 +1,6 @@
+using Dialogue;
 using Gameplay;
+using Player;
 using Player.Data;
 using UnityEngine;
 using Zenject;
@@ -10,6 +12,7 @@ namespace Core
         [SerializeField] private MovementSettingsSO movementSettings;
         [SerializeField] private Camera movementCamera;
         [SerializeField] private GameModeManager gameModeManager;
+        [SerializeField] private PlayerInteractor playerInteractor;
 
         public override void InstallBindings()
         {
@@ -17,6 +20,8 @@ namespace Core
             Container.Bind<Camera>().FromInstance(movementCamera).AsSingle();
             Container.BindInterfacesAndSelfTo<InputReader>().AsSingle();
             Container.Bind<GameModeManager>().FromInstance(gameModeManager).AsSingle();
+            Container.Bind<DialogueController>().AsSingle();
+            Container.Bind<PlayerInteractor>().FromInstance(playerInteractor).AsSingle();
         }
     }
 }

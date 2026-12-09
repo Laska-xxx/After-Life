@@ -246,6 +246,7 @@ GameObject:
   - component: {fileID: 4108856646982345131}
   - component: {fileID: 425809610640082936}
   - component: {fileID: 3246164023321436937}
+  - component: {fileID: 4049377505868187953}
   m_Layer: 0
   m_Name: Boy
   m_TagString: Untagged
@@ -328,3 +329,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: AfterLife.Player::Player.PlayerMovement
   graphics: {fileID: 8502201070909011214}
+--- !u!114 &4049377505868187953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8264154872040733665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6513c3a0f09933f4db9c5e18543c22c0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: AfterLife.Player::Player.PlayerInteractor

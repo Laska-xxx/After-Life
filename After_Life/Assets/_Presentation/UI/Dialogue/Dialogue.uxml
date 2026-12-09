@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Dialogue.uss"/>
+    <ui:VisualElement name="interaction-hint" picking-mode="Ignore" style="display: none;">
+        <ui:Label name="interaction-prompt" picking-mode="Ignore"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="dialogue-screen">
+        <ui:VisualElement name="dialogue-background" picking-mode="Ignore"/>
+        <ui:VisualElement name="dialogue-shade" picking-mode="Ignore"/>
+        <ui:VisualElement name="dialogue-participants" picking-mode="Ignore"/>
+        <ui:VisualElement name="dialogue-panel">
+            <ui:Label name="speaker-name" text="Имя персонажа" picking-mode="Ignore"/>
+            <ui:ScrollView name="dialogue-text-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto">
+                <ui:Label name="dialogue-text" text="Текст реплики диалога." picking-mode="Ignore"/>
+            </ui:ScrollView>
+            <ui:VisualElement name="dialogue-controls" picking-mode="Ignore">
+                <ui:Button name="next-button" text="Далее"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

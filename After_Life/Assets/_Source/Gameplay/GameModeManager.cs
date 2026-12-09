@@ -4,6 +4,8 @@ using Battle;
 using Battle.Data;
 using Core;
 using Cysharp.Threading.Tasks;
+using Dialogue;
+using Dialogue.Data;
 using Player;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -21,6 +23,8 @@ namespace Gameplay
 
         private InputReader _inputReader;
         private ZenjectSceneLoader _sceneLoader;
+        private DialogueController _dialogueController;
+        private DialogueSO _activeDialogue;
         private BattleEncounter _encounter;
         private BattleController _battleController;
         private Scene _battleScene;
@@ -31,10 +35,85 @@ namespace Gameplay
         public bool IsTransitioning { get; private set; }
 
         [Inject]
-        private void Init(InputReader inputReader, ZenjectSceneLoader sceneLoader)
+        private void Init(InputReader inputReader, ZenjectSceneLoader sceneLoader, DialogueController dialogueController)
         {
             _inputReader = inputReader;
             _sceneLoader = sceneLoader;
+            _dialogueController = dialogueController;
+        }
+
+        private void OnDestroy()
+        {
+            if (_dialogueController != null)
+                _dialogueController.Completed -= OnDialogueCompleted;
+        }
+
+        public bool TryStartDialogue(DialogueSO dialogue)
+        {
+            if (IsTransitioning || Mode != GameMode.Exploration || dialogue == null || _dialogueController.IsPlaying ||
+                _inputReader.CurrentActionMapType != ActionMapType.Player)
+                return false;
+
+            IsTransitioning = true;
+            _activeDialogue = dialogue;
+            _movementEnabled = player.enabled;
+            player.enabled = false;
+            _inputReader.SwitchActionMapType(ActionMapType.UI);
+            Mode = GameMode.Dialogue;
+            _dialogueController.Completed += OnDialogueCompleted;
+
+            try
+            {
+                if (_dialogueController.StartDialogue(dialogue))
+                    return true;
+
+                RestoreDialogueControl();
+                return false;
+            }
+            catch (Exception exception)
+            {
+                RestoreDialogueControl();
+                Debug.LogException(exception, this);
+                return false;
+            }
+            finally
+            {
+                IsTransitioning = false;
+            }
+        }
+
+        private void OnDialogueCompleted(DialogueSO dialogue)
+        {
+            if (Mode != GameMode.Dialogue || dialogue != _activeDialogue)
+                return;
+
+            _dialogueController.Completed -= OnDialogueCompleted;
+            IsTransitioning = true;
+            ResumeAfterDialogue().Forget();
+        }
+
+        private async UniTask ResumeAfterDialogue()
+        {
+            try
+            {
+                // Нажатие, закрывшее окно, не должно становиться командой движения.
+                await UniTask.NextFrame(this.GetCancellationTokenOnDestroy());
+                RestoreDialogueControl();
+            }
+            catch (OperationCanceledException) { }
+            finally
+            {
+                IsTransitioning = false;
+            }
+        }
+
+        private void RestoreDialogueControl()
+        {
+            _dialogueController.Completed -= OnDialogueCompleted;
+            _activeDialogue = null;
+            player.enabled = _movementEnabled;
+            _inputReader.SwitchActionMapType(ActionMapType.Player);
+            Mode = GameMode.Exploration;
         }
 
         public async UniTask<bool> EnterBattle(BattleEncounter encounter)

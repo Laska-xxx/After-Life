@@ -1,0 +1,139 @@
+#interaction-hint {
+    position: absolute;
+    right: 0;
+    bottom: 6%;
+    left: 0;
+    align-items: center;
+}
+
+#interaction-prompt {
+    padding: 12px 24px;
+    background-color: rgba(28, 30, 32, 0.94);
+    border-width: 2px;
+    border-color: rgb(185, 164, 117);
+    border-radius: 4px;
+    color: rgb(240, 237, 225);
+    font-size: 24px;
+}
+
+#dialogue-screen {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgb(25, 28, 33);
+    color: rgb(240, 237, 225);
+    font-size: 28px;
+}
+
+#dialogue-background, #dialogue-shade {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+#dialogue-background {
+    background-size: cover;
+    background-position: center;
+}
+
+#dialogue-shade {
+    background-color: rgba(0, 0, 0, 0.18);
+}
+
+#dialogue-participants {
+    position: absolute;
+    top: 4%;
+    right: 5%;
+    bottom: 22%;
+    left: 5%;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: flex-end;
+}
+
+.dialogue-portrait {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    max-width: 42%;
+    height: 100%;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.inactive-speaker {
+    opacity: 0.55;
+}
+
+#dialogue-panel {
+    position: absolute;
+    right: 5%;
+    bottom: 4%;
+    left: 5%;
+    height: 310px;
+    max-height: 42%;
+    padding: 28px 36px 22px;
+    background-color: rgba(28, 30, 32, 0.96);
+    border-width: 2px;
+    border-color: rgb(145, 139, 122);
+    border-radius: 6px;
+}
+
+#speaker-name {
+    position: absolute;
+    top: -30px;
+    left: 30px;
+    padding: 10px 24px;
+    background-color: rgb(45, 43, 38);
+    border-width: 2px;
+    border-color: rgb(185, 164, 117);
+    border-radius: 4px;
+    color: rgb(236, 212, 157);
+    font-size: 28px;
+    -unity-font-style: bold;
+}
+
+#dialogue-text-scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+
+#dialogue-text {
+    white-space: normal;
+    -unity-text-align: upper-left;
+    padding-right: 16px;
+}
+
+#dialogue-controls {
+    flex-direction: row;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+#next-button {
+    width: 220px;
+    height: 54px;
+    margin: 0;
+    background-color: rgb(63, 66, 69);
+    border-width: 2px;
+    border-color: rgb(145, 139, 122);
+    border-radius: 4px;
+    color: rgb(240, 237, 225);
+    font-size: 24px;
+}
+
+#next-button:hover, #next-button:focus {
+    background-color: rgb(90, 84, 65);
+    border-color: rgb(224, 192, 115);
+}
+
+#next-button:active {
+    background-color: rgb(115, 99, 62);
+}
