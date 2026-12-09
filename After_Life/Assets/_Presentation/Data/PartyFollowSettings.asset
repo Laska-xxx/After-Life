@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c87180124b5f06d46ac9ac452a135124, type: 3}
+  m_Name: PartyFollowSettings
+  m_EditorClassIdentifier: AfterLife.Party::Party.Data.PartyFollowSettingsSO
+  <DistanceBehind>k__BackingField: 2
+  <SlotSpacing>k__BackingField: 1.2
+  <FormationRotationSpeed>k__BackingField: 240
+  <RepathInterval>k__BackingField: 0.15
+  <SlotSampleDistance>k__BackingField: 1.25
+  <StoppingDistance>k__BackingField: 0.15
+  <Acceleration>k__BackingField: 12
+  <CatchUpDistance>k__BackingField: 3
+  <MaxSpeedMultiplier>k__BackingField: 1.6
+  <SpeedChangeRate>k__BackingField: 5
+  <TeleportThreshold>k__BackingField: 18

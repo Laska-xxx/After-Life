@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Core;
 using Player.Data;
@@ -23,6 +24,9 @@ namespace Player
         private Vector3 _previousPosition;
         private bool _hasMoveTarget;
         private readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
+
+        public event Action Teleported;
+        public Vector3 FacingDirection => graphics != null ? graphics.forward : transform.forward;
 
         [Inject]
         private void Init(InputReader input, MovementSettingsSO settings, Camera movementCamera)
@@ -154,6 +158,7 @@ namespace Player
 
             graphics.rotation = rotation;
             _previousPosition = transform.position;
+            Teleported?.Invoke();
             return true;
         }
 

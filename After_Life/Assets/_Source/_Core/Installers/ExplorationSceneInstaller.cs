@@ -4,6 +4,7 @@ using Gameplay;
 using Player;
 using Player.Data;
 using Party;
+using Party.Data;
 using UnityEngine;
 using Zenject;
 
@@ -16,6 +17,8 @@ namespace Core
         [SerializeField] private GameModeManager gameModeManager;
         [SerializeField] private PlayerInteractor playerInteractor;
         [SerializeField] private UnitConfigSO startingHero;
+        [SerializeField] private PartyFormation partyFormation;
+        [SerializeField] private PartyFollowSettingsSO partyFollowSettings;
 
         public override void InstallBindings()
         {
@@ -26,6 +29,8 @@ namespace Core
             Container.Bind<DialogueController>().AsSingle();
             Container.Bind<PlayerInteractor>().FromInstance(playerInteractor).AsSingle();
             Container.Bind<PartyService>().FromInstance(new PartyService(startingHero)).AsSingle();
+            Container.Bind<PartyFormation>().FromInstance(partyFormation).AsSingle();
+            Container.Bind<PartyFollowSettingsSO>().FromInstance(partyFollowSettings).AsSingle();
         }
     }
 }
