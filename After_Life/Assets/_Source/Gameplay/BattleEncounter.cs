@@ -1,12 +1,10 @@
 using Battle.Data;
 using Cysharp.Threading.Tasks;
-using Player;
 using UnityEngine;
 using Zenject;
 
 namespace Gameplay
 {
-    [RequireComponent(typeof(SphereCollider), typeof(Rigidbody))]
     public class BattleEncounter : MonoBehaviour
     {
         [field: SerializeField] public EncounterConfigSO Config { get; private set; }
@@ -16,6 +14,9 @@ namespace Gameplay
         private bool _completed;
 
         public bool IsCompleted => _completed;
+        public bool CanStartBattle => Application.isPlaying && isActiveAndEnabled && Config != null &&
+            !_entering && !_completed && _gameModeManager != null && !_gameModeManager.IsTransitioning &&
+            _gameModeManager.Mode == GameMode.Exploration;
 
         [Inject]
         private void Init(GameModeManager gameModeManager)
@@ -23,28 +24,18 @@ namespace Gameplay
             _gameModeManager = gameModeManager;
         }
 
-        private void Reset()
-        {
-            GetComponent<SphereCollider>().isTrigger = true;
-            var body = GetComponent<Rigidbody>();
-            body.isKinematic = true;
-            body.useGravity = false;
-        }
-
-        private void OnTriggerEnter(Collider other)
-        {
-            if (other.GetComponentInParent<PlayerMovement>() != null)
-                StartBattle();
-        }
-
         [ContextMenu("Start Battle")]
         public void StartBattle()
         {
-            if (!Application.isPlaying || _entering || _completed || _gameModeManager.IsTransitioning ||
-                _gameModeManager.Mode != GameMode.Exploration)
-                return;
+            TryStartBattle();
+        }
 
+        public bool TryStartBattle()
+        {
+            if (!CanStartBattle)
+                return false;
             EnterBattle().Forget();
+            return true;
         }
 
         private async UniTask EnterBattle()

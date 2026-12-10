@@ -11,7 +11,7 @@ using Zenject;
 
 namespace Player
 {
-    [RequireComponent(typeof(NavMeshAgent))]
+    [RequireComponent(typeof(NavMeshAgent), typeof(CapsuleCollider))]
     public class PlayerMovement : MonoBehaviour
     {
         [SerializeField] private Transform graphics;
@@ -20,10 +20,12 @@ namespace Player
         private MovementSettingsSO _settings;
         private Camera _movementCamera;
         private NavMeshAgent _agent;
+        private CapsuleCollider _body;
         private NavMeshPath _path;
         private Vector3 _previousPosition;
         private bool _hasMoveTarget;
         private readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
+        private readonly RaycastHit[] _movementHits = new RaycastHit[16];
 
         public event Action Teleported;
         public Vector3 FacingDirection => graphics != null ? graphics.forward : transform.forward;
@@ -35,11 +37,13 @@ namespace Player
             _settings = settings;
             _movementCamera = movementCamera;
             _agent = GetComponent<NavMeshAgent>();
+            _body = GetComponent<CapsuleCollider>();
             _path = new NavMeshPath();
             _agent.speed = settings.BaseSpeed;
             _agent.stoppingDistance = settings.StoppingDistance;
             _agent.updateRotation = false;
             _agent.updateUpAxis = false;
+            _agent.obstacleAvoidanceType = ObstacleAvoidanceType.HighQualityObstacleAvoidance;
 
             if (graphics == null)
                 graphics = transform;
@@ -103,8 +107,34 @@ namespace Player
             var right = Vector3.Cross(Vector3.up, forward);
             var direction = right * movement.x + forward * movement.y;
 
-            // Прямое управление скоростью сохраняет ограничения NavMesh и сразу останавливает агента.
-            _agent.velocity = direction * _settings.BaseSpeed;
+            _agent.velocity = LimitMovement(direction * _settings.BaseSpeed);
+        }
+
+        private Vector3 LimitMovement(Vector3 velocity)
+        {
+            float deltaTime = Mathf.Max(Time.deltaTime, 0.0001f);
+            float distance = velocity.magnitude * deltaTime;
+            if (distance < 0.000001f)
+                return Vector3.zero;
+
+            const float skin = 0.03f;
+            var bounds = _body.bounds;
+            float radius = Mathf.Min(bounds.extents.x, bounds.extents.z);
+            float halfHeight = Mathf.Max(0f, bounds.extents.y - radius);
+            var direction = velocity.normalized;
+            int count = Physics.CapsuleCastNonAlloc(bounds.center + Vector3.up * halfHeight,
+                bounds.center - Vector3.up * halfHeight, radius, direction, _movementHits, distance + skin,
+                Physics.DefaultRaycastLayers & ~_settings.GroundMask.value, QueryTriggerInteraction.Ignore);
+
+            for (int i = 0; i < count; i++)
+            {
+                var hit = _movementHits[i];
+                if (hit.collider.transform.IsChildOf(transform) ||
+                    hit.collider.GetComponentInParent<NavMeshAgent>() == null)
+                    continue;
+                distance = Mathf.Min(distance, Mathf.Max(0f, hit.distance - skin));
+            }
+            return direction * (distance / deltaTime);
         }
 
         private bool TrySetMoveTarget()

@@ -1,0 +1,5 @@
+{
+    "name": "AfterLife.Enemy",
+    "rootNamespace": "Enemy",
+    "references": ["AfterLife.Core", "AfterLife.Gameplay", "Zenject"]
+}
