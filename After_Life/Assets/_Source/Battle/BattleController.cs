@@ -265,10 +265,10 @@ namespace Battle
             AddLog($"{GetUnitName(unit)}: кровотечение — {damage} урона");
         }
 
-        public int DealDamage(BattleUnit target, int baseDamage)
+        public int DealDamage(BattleUnit target, int baseDamage, int criticalDamagePercent = 100)
         {
             if (!target.IsTargetable) return 0;
-            int damage = _damageCalculator.Calculate(baseDamage, target.Defense, target.DamageTakenPercent);
+            int damage = _damageCalculator.Calculate(baseDamage, target.Defense, target.DamageTakenPercent, criticalDamagePercent);
             target.TakeDamage(damage);
             UpdateStates();
             return damage;
@@ -290,7 +290,8 @@ namespace Battle
 
         internal BattleUnit AddUnit(UnitConfigSO config, bool onBoat = false, int? health = null)
         {
-            var unit = new BattleUnit(config.Team, health ?? config.MaxHealth, config.Defense, config.Speed, config.Attack, false, config.IsStructure)
+            var unit = new BattleUnit(config.Team, health ?? config.MaxHealth, config.Defense, config.Speed, config.Attack, false, config.IsStructure,
+                config.CriticalChance, config.CriticalDamagePercent)
             { IsOnBoat = onBoat, ActiveFromCycle = Cycle + 1 };
             Model.AddUnit(unit);
             RegisterUnit(unit, config);

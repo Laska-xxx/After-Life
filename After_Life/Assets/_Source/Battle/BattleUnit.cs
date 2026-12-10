@@ -23,6 +23,8 @@ namespace Battle
         public int Defense => (int)((long)BaseDefense * (100 + DefenseBuffPercent) * (100 - DefenseReductionPercent) / 10000);
         public int Speed { get; }
         public int BaseAttack { get; }
+        public int CriticalChance { get; }
+        public int CriticalDamagePercent { get; }
         public int Attack => (int)((long)BaseAttack * (100 + AttackBuffPercent) / 100);
         public int AttackBuffPercent => _statBuffs.Count == 0 ? 0 : _statBuffs.Max(buff => buff.AttackPercent);
         public int DefenseBuffPercent => _statBuffs.Count == 0 ? 0 : _statBuffs.Max(buff => buff.DefensePercent);
@@ -48,7 +50,8 @@ namespace Battle
         public int DefenseReductionCycles => _defenseReductionCycles + (_defenseReductionActive ? 1 : 0);
         public bool HasDefenseReduction => DefenseReductionCycles > 0;
 
-        public BattleUnit(BattleTeam team, int maxHealth, int defense, int speed, int attack = 0, bool summoned = false, bool structure = false)
+        public BattleUnit(BattleTeam team, int maxHealth, int defense, int speed, int attack = 0, bool summoned = false, bool structure = false,
+            int criticalChance = 5, int criticalDamagePercent = 150)
         {
             if (!Enum.IsDefined(typeof(BattleTeam), team))
                 throw new ArgumentOutOfRangeException(nameof(team));
@@ -64,6 +67,10 @@ namespace Battle
 
             if (attack < 0)
                 throw new ArgumentOutOfRangeException(nameof(attack));
+            if (criticalChance < 0 || criticalChance > 100)
+                throw new ArgumentOutOfRangeException(nameof(criticalChance));
+            if (criticalDamagePercent < 100)
+                throw new ArgumentOutOfRangeException(nameof(criticalDamagePercent));
 
             Team = team;
             MaxHealth = maxHealth;
@@ -71,6 +78,8 @@ namespace Battle
             BaseDefense = defense;
             Speed = speed;
             BaseAttack = attack;
+            CriticalChance = structure ? 0 : criticalChance;
+            CriticalDamagePercent = criticalDamagePercent;
             IsSummoned = summoned;
             IsStructure = structure;
         }

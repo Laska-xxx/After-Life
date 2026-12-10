@@ -11,8 +11,11 @@ namespace Battle.Data
 
         public override void Apply(AbilityContext context, BattleUnit target)
         {
-            int damage = context.Battle.DealDamage(target, Formula.Calculate(context.User, target));
-            context.Battle.AddLog($"{context.Battle.GetUnitName(context.User)} → {context.Battle.GetUnitName(target)}: {damage}");
+            int baseDamage = Formula.Calculate(context.User, target);
+            bool critical = baseDamage > 0 && context.IsCritical(target);
+            int damage = context.Battle.DealDamage(target, baseDamage, critical ? context.User.CriticalDamagePercent : 100);
+            context.Battle.AddLog($"{context.Battle.GetUnitName(context.User)} → {context.Battle.GetUnitName(target)}: {damage}" +
+                (critical ? " · КРИТ!" : string.Empty));
         }
     }
 }

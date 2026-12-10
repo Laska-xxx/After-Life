@@ -21,6 +21,8 @@ MonoBehaviour:
   <Defense>k__BackingField: 0
   <Speed>k__BackingField: 0
   <Attack>k__BackingField: 0
+  <CriticalChance>k__BackingField: 0
+  <CriticalDamagePercent>k__BackingField: 150
   <BasicAttack>k__BackingField: {fileID: 0}
   <Skills>k__BackingField: []
   <Behaviour>k__BackingField: {fileID: 0}
