@@ -137,3 +137,46 @@
     border-width: 2px;
     border-color: rgb(102, 204, 255);
 }
+#tutorial-panel {
+    position: absolute;
+    left: 35%;
+    top: 28%;
+    width: 620px;
+    max-width: 42%;
+    padding: 24px;
+    background-color: rgba(28, 30, 32, 0.98);
+    border-color: rgb(224, 192, 115);
+}
+#tutorial-progress {
+    font-size: 18px;
+    color: rgb(224, 192, 115);
+    margin-bottom: 8px;
+}
+#tutorial-title {
+    font-size: 28px;
+    white-space: normal;
+    margin-bottom: 12px;
+}
+#tutorial-text {
+    font-size: 22px;
+    white-space: normal;
+}
+#tutorial-next-button {
+    width: 160px;
+    height: 50px;
+    align-self: flex-end;
+    margin-top: 18px;
+    background-color: rgb(107, 91, 54);
+    color: rgb(240, 237, 225);
+    border-width: 2px;
+    border-color: rgb(145, 139, 122);
+    font-size: 22px;
+}
+#tutorial-next-button:hover, #tutorial-next-button:focus {
+    border-color: rgb(255, 222, 135);
+    background-color: rgb(132, 112, 67);
+}
+#screen .tutorial-highlight {
+    border-width: 3px;
+    border-color: rgb(255, 222, 135);
+}

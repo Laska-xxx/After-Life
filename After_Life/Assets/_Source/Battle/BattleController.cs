@@ -23,6 +23,7 @@ namespace Battle
         private bool _updatingStates;
 
         public event Action Changed;
+        public BattleTutorial Tutorial { get; }
         public BattleModel Model { get; private set; }
         public BattleUnit CurrentUnit { get; private set; }
         public AbilityState SelectedAbility { get; private set; }
@@ -32,9 +33,10 @@ namespace Battle
         public IReadOnlyList<string> Log => _log.AsReadOnly();
         public IReadOnlyList<BattleUnit> SelectedTargets => _selectedTargets.AsReadOnly();
         public bool CanConfirmTargets => Phase == BattlePhase.ChoosingTarget && SelectedAbility != null &&
-            SelectedAbility.Config.IsMultipleTarget && _executor.CanExecute(this, SelectedAbility, _selectedTargets);
+            SelectedAbility.Config.IsMultipleTarget && (Tutorial == null || Tutorial.CanChooseTarget) &&
+            _executor.CanExecute(this, SelectedAbility, _selectedTargets);
 
-        public BattleController(IEnumerable<UnitConfigSO> configs, DamageCalculator damageCalculator, Random random)
+        public BattleController(IEnumerable<UnitConfigSO> configs, DamageCalculator damageCalculator, Random random, BattleTutorialSO tutorial = null)
         {
             if (configs == null)
                 throw new ArgumentNullException(nameof(configs));
@@ -50,6 +52,12 @@ namespace Battle
             _random = random ?? throw new ArgumentNullException(nameof(random));
             _damageCalculator = damageCalculator ?? throw new ArgumentNullException(nameof(damageCalculator));
             _executor = new AbilityExecutor(damageCalculator, _random);
+            if (tutorial != null)
+            {
+                if (!tutorial.IsConfigured)
+                    throw new ArgumentException("У обучения должны быть настроены герой и шаги.", nameof(tutorial));
+                Tutorial = new BattleTutorial(this, tutorial);
+            }
         }
 
         public UnitConfigSO GetConfig(BattleUnit unit) => _unitConfigs[unit];
@@ -112,7 +120,9 @@ namespace Battle
                 _log.Clear();
                 ClearSelection();
                 Phase = BattlePhase.Executing;
+                Tutorial?.Reset();
                 AdvanceTurn();
+                Tutorial?.Refresh();
                 Changed?.Invoke();
             }
             finally { _busy = false; }
@@ -123,13 +133,14 @@ namespace Battle
         public bool ChooseAbility(AbilityConfigSO ability)
         {
             if (_busy || Phase != BattlePhase.ChoosingAction || CurrentUnit.Team != BattleTeam.Heroes ||
-                !CanUseAbility(CurrentUnit, ability))
+                !CanUseAbility(CurrentUnit, ability) || Tutorial != null && !Tutorial.CanChooseAbility(ability))
                 return false;
             SelectedAbility = GetAbility(CurrentUnit, ability);
             _selectedTargets.Clear();
             if (ability.NeedsTargetSelection)
             {
                 Phase = BattlePhase.ChoosingTarget;
+                Tutorial?.OnAbilityChosen(ability);
                 NotifyChanged();
                 return true;
             }
@@ -141,12 +152,14 @@ namespace Battle
             if (_busy || Phase != BattlePhase.ChoosingTarget) return;
             ClearSelection();
             Phase = BattlePhase.ChoosingAction;
+            Tutorial?.OnTargetSelectionCancelled();
             NotifyChanged();
         }
 
         public bool CanTarget(BattleUnit target)
         {
             if (Phase != BattlePhase.ChoosingTarget || SelectedAbility == null || target == null ||
+                Tutorial != null && !Tutorial.CanChooseTarget ||
                 !_executor.GetValidTargets(Model, CurrentUnit, SelectedAbility.Config).Contains(target))
                 return false;
             return !SelectedAbility.Config.IsMultipleTarget || _selectedTargets.Contains(target) ||
@@ -182,9 +195,11 @@ namespace Battle
                     Phase = previousPhase;
                     return false;
                 }
+                if (result == AbilityExecutionResult.Completed) Tutorial?.OnAbilityUsed(CurrentUnit, SelectedAbility.Config);
                 ClearSelection();
                 CompleteTurn(CurrentUnit);
                 AdvanceTurn();
+                Tutorial?.Refresh();
                 Changed?.Invoke();
                 return true;
             }
@@ -217,7 +232,8 @@ namespace Battle
                 var preparing = _abilities[unit].FirstOrDefault(state => state.IsPreparing);
                 if (preparing != null)
                 {
-                    _executor.ContinuePreparation(this, preparing);
+                    if (_executor.ContinuePreparation(this, preparing) == AbilityExecutionResult.Completed)
+                        Tutorial?.OnAbilityUsed(unit, preparing.Config);
                     CompleteTurn(unit);
                     continue;
                 }
@@ -371,6 +387,18 @@ namespace Battle
             _busy = true;
             try { Changed?.Invoke(); }
             finally { _busy = false; }
+        }
+
+        public void ContinueTutorial()
+        {
+            if (!_busy && Tutorial != null && Tutorial.Continue()) NotifyChanged();
+        }
+
+        public void OpenTutorialSkills()
+        {
+            if (_busy || Tutorial == null || !Tutorial.CanOpenSkills) return;
+            Tutorial.OnSkillsOpened();
+            NotifyChanged();
         }
     }
 }

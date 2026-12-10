@@ -1375,6 +1375,10 @@ PrefabInstance:
       propertyPath: '<Enemies>k__BackingField.Array.data[1]'
       value:
       objectReference: {fileID: 11400000, guid: 8f047fec234d6a340a8007278607af70, type: 2}
+    - target: {fileID: 4127718465852505420, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
+      propertyPath: <Tutorial>k__BackingField
+      value:
+      objectReference: {fileID: 11400000, guid: 790129cb01ea4565967550bdd99a31a9, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

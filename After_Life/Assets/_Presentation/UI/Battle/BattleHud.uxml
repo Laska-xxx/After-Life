@@ -40,5 +40,11 @@
                 <ui:Instance template="HeroCard" name="hero-schoolgirl"/>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="tutorial-panel" class="panel" style="display: none;">
+            <ui:Label name="tutorial-progress" text="Обучение"/>
+            <ui:Label name="tutorial-title" text="Первый бой"/>
+            <ui:Label name="tutorial-text" text=""/>
+            <ui:Button name="tutorial-next-button" text="Далее"/>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

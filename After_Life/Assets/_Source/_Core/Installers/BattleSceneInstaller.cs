@@ -24,7 +24,8 @@ namespace Core
             if (!_encounter.IsConfigured)
                 throw new InvalidOperationException("У встречи должен быть задан список противников, а босс должен входить в этот список.");
 
-            var controller = new BattleController(_party.Members.Concat(_encounter.Enemies), new DamageCalculator(), new System.Random());
+            var controller = new BattleController(_party.Members.Concat(_encounter.Enemies), new DamageCalculator(), new System.Random(),
+                _encounter.IsTutorialCompleted ? null : _encounter.Tutorial);
             Container.Bind<BattleController>().FromInstance(controller).AsSingle();
         }
     }

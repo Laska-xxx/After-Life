@@ -32,6 +32,10 @@ namespace UI
         private BattleUnit _lastUnit;
         private bool _initialized;
         private bool _connected;
+        private VisualElement _tutorialHighlight;
+        private int _tutorialStep = -1;
+        private bool _waitingForTutorialHero;
+        private Button _tutorialNext;
 
         [Inject]
         private void Init(BattleController controller, GameModeManager gameModeManager, BattleEncounter encounter)
@@ -64,6 +68,8 @@ namespace UI
             _continue.clicked -= OnContinue;
             _skills.clicked -= OnSkills;
             _confirm.clicked -= OnConfirm;
+            _tutorialNext.clicked -= OnTutorialNext;
+            _tutorialHighlight?.RemoveFromClassList("tutorial-highlight");
             _connected = false;
         }
 
@@ -77,11 +83,13 @@ namespace UI
             _continue = _root.Q<Button>("continue-button");
             _skills = _root.Q<Button>("ability-button");
             _confirm = _root.Q<Button>("confirm-targets-button");
+            _tutorialNext = _root.Q<Button>("tutorial-next-button");
             _attack.clicked += OnAttack;
             _cancel.clicked += OnCancel;
             _continue.clicked += OnContinue;
             _skills.clicked += OnSkills;
             _confirm.clicked += OnConfirm;
+            _tutorialNext.clicked += OnTutorialNext;
             _controller.Changed += Render;
             _displayedModel = null;
             _connected = true;
@@ -93,10 +101,13 @@ namespace UI
         private void OnCancel() => _controller.CancelTargetSelection();
         private void OnContinue() => _gameModeManager.ReturnToExploration().Forget();
         private void OnConfirm() => _controller.ConfirmTargets();
+        private void OnTutorialNext() => _controller.ContinueTutorial();
         private void OnSkills()
         {
+            if (_controller.Tutorial != null && !_controller.Tutorial.CanOpenSkills) return;
             _showSkills = !_showSkills;
-            RenderSkills();
+            if (_showSkills && _controller.Tutorial != null) _controller.OpenTutorialSkills();
+            else RenderSkills();
             if (_showSkills)
                 _root.Q("skill-list").Children().OfType<Button>().FirstOrDefault(button => button.enabledSelf)?.Focus();
         }
@@ -210,7 +221,8 @@ namespace UI
 
             bool finished = _controller.Phase == BattlePhase.Finished;
             _attack.SetEnabled(_controller.Phase == BattlePhase.ChoosingAction &&
-                _controller.CanUseAbility(_controller.CurrentUnit, _controller.GetConfig(_controller.CurrentUnit).BasicAttack));
+                _controller.CanUseAbility(_controller.CurrentUnit, _controller.GetConfig(_controller.CurrentUnit).BasicAttack) &&
+                (_controller.Tutorial == null || _controller.Tutorial.CanChooseAbility(_controller.GetConfig(_controller.CurrentUnit).BasicAttack)));
             RenderSkills();
             _cancel.style.display = _controller.Phase == BattlePhase.ChoosingTarget ? DisplayStyle.Flex : DisplayStyle.None;
             bool multiple = _controller.Phase == BattlePhase.ChoosingTarget && _controller.SelectedAbility.Config.IsMultipleTarget;
@@ -231,6 +243,7 @@ namespace UI
             }
             _root.Q<Label>("battle-prompt").text = prompt;
             _root.Q<Label>("battle-log").text = string.Join("\n", _controller.Log);
+            RenderTutorial();
         }
 
         private void RenderSkills()
@@ -241,7 +254,7 @@ namespace UI
             bool canChoose = _controller.Phase == BattlePhase.ChoosingAction && unit != null;
             var skills = unit == null ? new List<AbilityState>() : _controller.GetAbilities(unit)
                 .Where(state => state.Config != _controller.GetConfig(unit).BasicAttack && state.IsAllowed).ToList();
-            _skills.SetEnabled(canChoose && skills.Count > 0);
+            _skills.SetEnabled(canChoose && skills.Count > 0 && (_controller.Tutorial == null || _controller.Tutorial.CanOpenSkills));
             menu.style.display = _showSkills && canChoose ? DisplayStyle.Flex : DisplayStyle.None;
             foreach (var state in skills)
             {
@@ -254,9 +267,65 @@ namespace UI
                 {
                     _showSkills = false;
                     _controller.ChooseAbility(ability);
-                }) { text = text, tooltip = ability.Description };
-                button.SetEnabled(canChoose && _controller.CanUseAbility(unit, ability));
+                }) { text = text, tooltip = ability.Description,
+                    name = _controller.Tutorial?.CurrentStep?.Ability == ability ? "tutorial-ability" : string.Empty };
+                button.SetEnabled(canChoose && _controller.CanUseAbility(unit, ability) &&
+                    (_controller.Tutorial == null || _controller.Tutorial.CanChooseAbility(ability)));
                 menu.Add(button);
+            }
+        }
+
+        private void RenderTutorial()
+        {
+            _tutorialHighlight?.RemoveFromClassList("tutorial-highlight");
+            _tutorialHighlight = null;
+            var tutorial = _controller.Tutorial;
+            var panel = _root.Q("tutorial-panel");
+            bool active = tutorial != null && tutorial.IsActive;
+            panel.style.display = active ? DisplayStyle.Flex : DisplayStyle.None;
+            if (tutorial != null && tutorial.IsCompleted) _encounter.CompleteTutorial();
+            if (!active)
+            {
+                if (_tutorialStep >= 0)
+                {
+                    _root.schedule.Execute(() =>
+                    {
+                        if (!_connected) return;
+                        if (_controller.Phase == BattlePhase.Finished) _continue.Focus();
+                        else if (_controller.Phase == BattlePhase.ChoosingAction) _attack.Focus();
+                    }).StartingIn(1);
+                }
+                _tutorialStep = -1;
+                return;
+            }
+            var step = tutorial.CurrentStep;
+            bool waiting = tutorial.IsWaitingForHero;
+            _root.Q<Label>("tutorial-progress").text = $"Обучение · {tutorial.StepIndex + 1}/{tutorial.StepCount}";
+            _root.Q<Label>("tutorial-title").text = waiting ? "Ход другого героя" : step.Title;
+            _root.Q<Label>("tutorial-text").text = waiting
+                ? "Выбери действие текущего героя. Обучение продолжится, когда очередь снова дойдёт до мальчика."
+                : step.Text;
+            _tutorialNext.style.display = tutorial.CanContinue ? DisplayStyle.Flex : DisplayStyle.None;
+            _tutorialNext.text = tutorial.StepIndex == tutorial.StepCount - 1 ? "В бой!" : "Далее";
+            if (!waiting && !string.IsNullOrEmpty(step.HighlightElement))
+            {
+                _tutorialHighlight = _root.Q(step.HighlightElement);
+                _tutorialHighlight?.AddToClassList("tutorial-highlight");
+            }
+            if (_tutorialStep != tutorial.StepIndex || _waitingForTutorialHero != waiting)
+            {
+                _tutorialStep = tutorial.StepIndex;
+                _waitingForTutorialHero = waiting;
+                VisualElement focus = waiting ? _attack : tutorial.CanContinue ? _tutorialNext :
+                    step.Action == BattleTutorialAction.ChooseTarget ? _targets.Values.FirstOrDefault(button => button.enabledSelf) :
+                    step.Action == BattleTutorialAction.UseAbility ? _root.Q<Button>("tutorial-ability") : _tutorialHighlight;
+                int stepIndex = tutorial.StepIndex;
+                _root.schedule.Execute(() =>
+                {
+                    if (_connected && tutorial.IsActive && tutorial.StepIndex == stepIndex &&
+                        tutorial.IsWaitingForHero == waiting && focus?.panel != null)
+                        focus.Focus();
+                }).StartingIn(1);
             }
         }
 

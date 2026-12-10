@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ea121a756a048f1b09b31eb84622279, type: 3}
+  m_Name: FirstBattleTutorial
+  m_EditorClassIdentifier: AfterLife.Battle::Battle.Data.BattleTutorialSO
+  <Hero>k__BackingField: {fileID: 11400000, guid: 25337f22c19b4644bd91140eed39f2b9, type: 2}
+  <Steps>k__BackingField:
+  - <Title>k__BackingField: "Первый бой"
+    <Text>k__BackingField: "Бой идёт по ходам: выбери действие героя, затем цель. Сначала попробуем обычную атаку, а после — навык поддержки."
+    <Action>k__BackingField: 0
+    <HighlightElement>k__BackingField: ""
+    <Ability>k__BackingField: {fileID: 0}
+  - <Title>k__BackingField: "Очередь ходов"
+    <Text>k__BackingField: "Слева сверху показано, кто ходит сейчас и кто будет следующим. Порядок зависит от скорости бойцов. Текущий ход выделен золотым."
+    <Action>k__BackingField: 0
+    <HighlightElement>k__BackingField: "turn-panel"
+    <Ability>k__BackingField: {fileID: 0}
+  - <Title>k__BackingField: "Обычная атака"
+    <Text>k__BackingField: "Нажми «Атака». Это базовое действие, которое не требует ожидания отката."
+    <Action>k__BackingField: 1
+    <HighlightElement>k__BackingField: "attack-button"
+    <Ability>k__BackingField: {fileID: 0}
+  - <Title>k__BackingField: "Выбор цели"
+    <Text>k__BackingField: "Выбери одного из противников справа. Удар выполнится сразу после выбора цели. Кнопка «Отмена» позволяет вернуться к выбору действия."
+    <Action>k__BackingField: 2
+    <HighlightElement>k__BackingField: "enemy-targets"
+    <Ability>k__BackingField: {fileID: 0}
+  - <Title>k__BackingField: "Здоровье и эффекты"
+    <Text>k__BackingField: "После действия героя противники ходят автоматически. Внизу видны здоровье и эффекты героев, справа — противников. Результаты последних действий записаны в журнале над карточками."
+    <Action>k__BackingField: 0
+    <HighlightElement>k__BackingField: "team-container"
+    <Ability>k__BackingField: {fileID: 0}
+  - <Title>k__BackingField: "Навыки"
+    <Text>k__BackingField: "Кроме обычной атаки у мальчика есть навыки поддержки. Открой «Навыки», чтобы восстановить здоровье и усилить защиту."
+    <Action>k__BackingField: 3
+    <HighlightElement>k__BackingField: "ability-button"
+    <Ability>k__BackingField: {fileID: 0}
+  - <Title>k__BackingField: "Поддержка отряда"
+    <Text>k__BackingField: "Выбери подсвеченный навык. Он лечит отряд на 20% максимального здоровья, повышает защиту и снимает один обычный отрицательный эффект. Союзники выбираются автоматически."
+    <Action>k__BackingField: 4
+    <HighlightElement>k__BackingField: "skill-list"
+    <Ability>k__BackingField: {fileID: 11400000, guid: 9c20ec152dd5e9948b92d92e9db2fcf6, type: 2}
+  - <Title>k__BackingField: "Продолжай бой"
+    <Text>k__BackingField: "У применённого навыка начался откат: он пропустит два следующих цикла. Обычная атака остаётся доступной. Теперь победи всех противников. После победы нажми «Продолжить», чтобы вернуться на карту."
+    <Action>k__BackingField: 0
+    <HighlightElement>k__BackingField: "ability-button"
+    <Ability>k__BackingField: {fileID: 0}

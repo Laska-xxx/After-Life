@@ -13,16 +13,18 @@ namespace Gameplay
         [field: SerializeField] public string DisplayName { get; private set; }
         [field: SerializeField] public List<UnitConfigSO> Enemies { get; private set; } = new List<UnitConfigSO>();
         [field: SerializeField] public UnitConfigSO Boss { get; private set; }
+        [field: SerializeField] public BattleTutorialSO Tutorial { get; private set; }
 
         private GameModeManager _gameModeManager;
         private bool _entering;
         private bool _completed;
 
         public bool IsCompleted => _completed;
+        public bool IsTutorialCompleted { get; private set; }
         public bool IsConfigured => Enemies != null && Enemies.Count > 0 &&
             Enemies.All(unit => unit != null && unit.IsConfigured && unit.Team == BattleTeam.Enemies) &&
             Enemies.All(unit => unit.Behaviour == null || unit.Behaviour.CanJoinEncounter(Enemies)) &&
-            (Boss == null || Enemies.Contains(Boss));
+            (Boss == null || Enemies.Contains(Boss)) && (Tutorial == null || Tutorial.IsConfigured);
         public bool CanStartBattle => Application.isPlaying && isActiveAndEnabled && IsConfigured &&
             !_entering && !_completed && _gameModeManager != null && !_gameModeManager.IsTransitioning &&
             _gameModeManager.Mode == GameMode.Exploration;
@@ -64,5 +66,7 @@ namespace Gameplay
         {
             _entering = false;
         }
+
+        public void CompleteTutorial() => IsTutorialCompleted = true;
     }
 }
