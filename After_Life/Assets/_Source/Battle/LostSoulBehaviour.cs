@@ -1,4 +1,3 @@
-using System;
 using Battle.Data;
 
 namespace Battle
@@ -6,41 +5,33 @@ namespace Battle
     public class LostSoulBehaviour : EnemyBehaviour
     {
         private readonly LostSoulBehaviourSO _settings;
-        private readonly Random _random;
-        private readonly bool _canSummon;
         private int _nextSummonCycle;
-        private bool _hasSummoned;
 
-        public LostSoulBehaviour(LostSoulBehaviourSO settings, Random random, bool canSummon)
+        public LostSoulBehaviour(LostSoulBehaviourSO settings)
         {
             _settings = settings;
-            _random = random;
-            _canSummon = canSummon;
             _nextSummonCycle = settings.SummonInterval;
         }
 
-        public override string GetIntent(int cycle)
+        public override AbilityConfigSO ChooseAbility(BattleController battle, BattleUnit unit, int cycle) =>
+            battle.GetConfig(unit).BasicAttack;
+
+        public override string GetIntent(BattleController battle, BattleUnit unit, int cycle)
         {
-            if (!_canSummon)
-                return "Призванная душа";
-            if (_hasSummoned)
-                return "Клон уже призван";
+            var summon = battle.GetAbility(unit, _settings.SummonAbility);
+            if (summon == null) return string.Empty;
+            if (!summon.IsAllowed) return "Призванная душа";
+            if (summon.IsExhausted) return "Клон уже призван";
             return cycle >= _nextSummonCycle ? "Призыв" : $"Призыв: цикл {_nextSummonCycle}";
         }
 
-        public override void AfterAttack(BattleController battle, BattleUnit attacker, BattleUnit target, int cycle)
+        public override void AfterAction(BattleController battle, BattleUnit unit, int cycle)
         {
-            if (target.IsAlive && _random.NextDouble() < _settings.ConfusionChance)
-            {
-                target.ApplyConfusion(_settings.WrongTargetChance, _settings.ConfusionDuration);
-                battle.AddLog($"{battle.GetUnitName(target)}: растерянность ({_settings.ConfusionDuration} цикл.)");
-            }
-
-            if (!_canSummon || _hasSummoned || cycle < _nextSummonCycle)
-                return;
+            if (cycle < _nextSummonCycle) return;
+            var summon = battle.GetAbility(unit, _settings.SummonAbility);
+            if (summon == null || !summon.IsReady(cycle)) return;
             _nextSummonCycle = cycle + _settings.SummonInterval;
-            if (battle.TrySummon(attacker, _settings.MaxEnemies))
-                _hasSummoned = true;
+            battle.TryUseAbility(unit, _settings.SummonAbility);
         }
     }
 }

@@ -1,9 +1,13 @@
+using System.Linq;
+using Battle.Data;
+
 namespace Battle
 {
-    public abstract class EnemyBehaviour
+    public class EnemyBehaviour
     {
-        public virtual string GetIntent(int cycle) => string.Empty;
-        public virtual bool TryTakeTurn(BattleController battle, BattleUnit unit, int cycle) => false;
-        public virtual void AfterAttack(BattleController battle, BattleUnit attacker, BattleUnit target, int cycle) { }
+        public virtual string GetIntent(BattleController battle, BattleUnit unit, int cycle) => string.Empty;
+        public virtual AbilityConfigSO ChooseAbility(BattleController battle, BattleUnit unit, int cycle) =>
+            battle.GetConfig(unit).Skills.FirstOrDefault(ability => battle.CanUseAbility(unit, ability)) ?? battle.GetConfig(unit).BasicAttack;
+        public virtual void AfterAction(BattleController battle, BattleUnit unit, int cycle) { }
     }
 }

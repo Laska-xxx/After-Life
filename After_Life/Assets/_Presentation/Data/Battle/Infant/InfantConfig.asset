@@ -21,4 +21,5 @@ MonoBehaviour:
   <Speed>k__BackingField: 85
   <Attack>k__BackingField: 40
   <BasicAttack>k__BackingField: {fileID: 11400000, guid: 3f636bf83436d0248b983d43ad166143, type: 2}
+  <Skills>k__BackingField: []
   <Behaviour>k__BackingField: {fileID: 11400000, guid: 17ef4eb555c223e4a9355552fd347bf2, type: 2}

@@ -12,5 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd5822938ff542e3bd45904512ae27d4, type: 3}
   m_Name: BoyBasicAttack
   m_EditorClassIdentifier: AfterLife.Battle::Battle.Data.AbilityConfigSO
-  <DisplayName>k__BackingField: Атака
-  <DamageFormula>k__BackingField: {fileID: 11400000, guid: 39561013b23543b2ab5eb6d041489bbf, type: 2}
+  <DisplayName>k__BackingField: "\u0410\u0442\u0430\u043A\u0430"
+  <Target>k__BackingField: 0
+  <MaxTargets>k__BackingField: 1
+  <HitCount>k__BackingField: 1
+  <CooldownCycles>k__BackingField: 0
+  <PreparationTurns>k__BackingField: 0
+  <PreparationText>k__BackingField:
+  <MaxUsesPerBattle>k__BackingField: 0
+  <AvailableToSummoned>k__BackingField: 1
+  <Effects>k__BackingField:
+  - {fileID: 11400000, guid: 9ee80ca96caf3104387d591e63a8f93f, type: 2}

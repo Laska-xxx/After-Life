@@ -12,6 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6a9d604ff005d34a83213b736e13a60, type: 3}
   m_Name: InfantBehaviour
   m_EditorClassIdentifier: AfterLife.Battle::Battle.Data.InfantBehaviourSO
-  <DefenseReductionPercent>k__BackingField: 15
-  <DefenseReductionDuration>k__BackingField: 2
   <RequiredLostSouls>k__BackingField: 2

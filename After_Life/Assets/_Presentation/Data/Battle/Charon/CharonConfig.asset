@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 554653bbd0010ee43a4e038bb924e61c, type: 3}
   m_Name: CharonConfig
   m_EditorClassIdentifier: AfterLife.Battle::Battle.Data.UnitConfigSO
-  <DisplayName>k__BackingField: Харон
+  <DisplayName>k__BackingField: "\u0425\u0430\u0440\u043E\u043D"
   <Portrait>k__BackingField: {fileID: 0}
   <VisualPrefab>k__BackingField: {fileID: 4294971000835830537, guid: 6494a8131f9e16742b8330a4a52cb6bc, type: 3}
   <Team>k__BackingField: 1
@@ -21,3 +21,5 @@ MonoBehaviour:
   <Speed>k__BackingField: 100
   <Attack>k__BackingField: 150
   <BasicAttack>k__BackingField: {fileID: 11400000, guid: 97885b11c7ee4bf3bb5482914ec39089, type: 2}
+  <Skills>k__BackingField: []
+  <Behaviour>k__BackingField: {fileID: 0}

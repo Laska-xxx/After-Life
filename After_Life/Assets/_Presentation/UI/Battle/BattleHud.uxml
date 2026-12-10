@@ -29,8 +29,10 @@
                     <ui:Button name="ability-button" text="Навыки" enabled="false"/>
                     <ui:Button name="item-button" text="Предметы" enabled="false"/>
                     <ui:Button name="cancel-button" text="Отмена" style="display: none;"/>
+                    <ui:Button name="confirm-targets-button" text="Применить" style="display: none;"/>
                     <ui:Button name="continue-button" text="Продолжить" style="display: none;"/>
                 </ui:VisualElement>
+                <ui:VisualElement name="skill-list" style="display: none;"/>
                 <ui:Label name="battle-log" />
             </ui:VisualElement>
             <ui:VisualElement name="team-container">

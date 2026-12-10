@@ -100,3 +100,22 @@
 .defeated-hero {
     opacity: 0.4;
 }
+#skill-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-width: 860px;
+    margin-top: 12px;
+}
+#skill-list Button {
+    min-width: 180px;
+    min-height: 48px;
+    margin-right: 10px;
+    margin-bottom: 6px;
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: 20px;
+}
+#enemy-targets Button.selected-target {
+    border-width: 2px;
+    border-color: rgb(102, 204, 255);
+}

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Battle.Data
@@ -14,22 +16,15 @@ namespace Battle.Data
         [field: SerializeField, Min(0)] public int Speed { get; private set; }
         [field: SerializeField, Min(0)] public int Attack { get; private set; }
         [field: SerializeField] public AbilityConfigSO BasicAttack { get; private set; }
+        [field: SerializeField] public List<AbilityConfigSO> Skills { get; private set; } = new List<AbilityConfigSO>();
         [field: SerializeField] public EnemyBehaviourSO Behaviour { get; private set; }
 
-        public int GetBaseAttackDamage(BattleUnit attacker, BattleUnit target)
+        public bool IsConfigured => BasicAttack != null && BasicAttack.IsConfigured && Skills != null &&
+            Skills.All(skill => skill != null && skill.IsConfigured && skill != BasicAttack) && Skills.Distinct().Count() == Skills.Count;
+
+        public BattleUnit CreateUnit(bool summoned = false)
         {
-            if (attacker == null)
-                throw new System.ArgumentNullException(nameof(attacker));
-
-            if (BasicAttack == null)
-                throw new System.InvalidOperationException("Не назначена обычная атака.");
-
-            return BasicAttack.CalculateBaseDamage(attacker, target);
-        }
-
-        public BattleUnit CreateUnit()
-        {
-            return new BattleUnit(Team, MaxHealth, Defense, Speed, Attack);
+            return new BattleUnit(Team, MaxHealth, Defense, Speed, Attack, summoned);
         }
     }
 }

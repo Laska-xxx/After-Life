@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Battle;
+using Battle.Data;
 using Cysharp.Threading.Tasks;
 using Gameplay;
 using UnityEngine;
@@ -25,6 +26,10 @@ namespace UI
         private Button _attack;
         private Button _cancel;
         private Button _continue;
+        private Button _skills;
+        private Button _confirm;
+        private bool _showSkills;
+        private BattleUnit _lastUnit;
         private bool _initialized;
         private bool _connected;
 
@@ -57,6 +62,8 @@ namespace UI
             _attack.clicked -= OnAttack;
             _cancel.clicked -= OnCancel;
             _continue.clicked -= OnContinue;
+            _skills.clicked -= OnSkills;
+            _confirm.clicked -= OnConfirm;
             _connected = false;
         }
 
@@ -68,9 +75,13 @@ namespace UI
             _attack = _root.Q<Button>("attack-button");
             _cancel = _root.Q<Button>("cancel-button");
             _continue = _root.Q<Button>("continue-button");
+            _skills = _root.Q<Button>("ability-button");
+            _confirm = _root.Q<Button>("confirm-targets-button");
             _attack.clicked += OnAttack;
             _cancel.clicked += OnCancel;
             _continue.clicked += OnContinue;
+            _skills.clicked += OnSkills;
+            _confirm.clicked += OnConfirm;
             _controller.Changed += Render;
             _displayedModel = null;
             _connected = true;
@@ -81,6 +92,14 @@ namespace UI
         private void OnAttack() => _controller.ChooseAttack();
         private void OnCancel() => _controller.CancelTargetSelection();
         private void OnContinue() => _gameModeManager.ReturnToExploration().Forget();
+        private void OnConfirm() => _controller.ConfirmTargets();
+        private void OnSkills()
+        {
+            _showSkills = !_showSkills;
+            RenderSkills();
+            if (_showSkills)
+                _root.Q("skill-list").Children().OfType<Button>().FirstOrDefault(button => button.enabledSelf)?.Focus();
+        }
 
         private void BuildParticipants()
         {
@@ -105,6 +124,11 @@ namespace UI
                     status.style.fontSize = 16;
                     status.style.color = new Color(0.95f, 0.78f, 0.4f);
                     card.Q("hero-stats").Add(status);
+                    card.Q("hero-card").RegisterCallback<ClickEvent>(_ => _controller.ChooseTarget(unit));
+                    card.Q("hero-card").RegisterCallback<NavigationSubmitEvent>(evt =>
+                    {
+                        if (_controller.ChooseTarget(unit)) evt.StopPropagation();
+                    });
                     team.Add(card);
                     _cards.Add(unit, card);
                 }
@@ -122,6 +146,11 @@ namespace UI
 
         private void Render()
         {
+            if (_lastUnit != _controller.CurrentUnit)
+            {
+                _showSkills = false;
+                _lastUnit = _controller.CurrentUnit;
+            }
             if (_displayedModel != _controller.Model || _displayedCount != _controller.Model.Units.Count)
                 BuildParticipants();
 
@@ -130,6 +159,9 @@ namespace UI
                 var unit = pair.Key;
                 var card = pair.Value.Q("hero-card");
                 var borderColor = unit == _controller.CurrentUnit ? new Color(0.88f, 0.75f, 0.45f) : Color.black;
+                if (_controller.CanTarget(unit)) borderColor = new Color(.4f, .8f, .5f);
+                if (_controller.SelectedTargets.Contains(unit)) borderColor = new Color(.4f, .8f, 1f);
+                card.focusable = _controller.CanTarget(unit);
                 card.style.borderTopColor = borderColor;
                 card.style.borderRightColor = borderColor;
                 card.style.borderBottomColor = borderColor;
@@ -170,7 +202,8 @@ namespace UI
                 pair.Value.text = $"{_controller.GetUnitName(pair.Key)} · {pair.Key.CurrentHealth}/{pair.Key.MaxHealth}" +
                     (string.IsNullOrEmpty(intent) ? string.Empty : "\n" + intent);
                 pair.Value.style.display = pair.Key.IsAlive ? DisplayStyle.Flex : DisplayStyle.None;
-                pair.Value.SetEnabled(_controller.Phase == BattlePhase.ChoosingTarget && pair.Key.IsAlive);
+                pair.Value.SetEnabled(_controller.CanTarget(pair.Key));
+                pair.Value.EnableInClassList("selected-target", _controller.SelectedTargets.Contains(pair.Key));
             }
 
             var queue = _root.Q("turn-queue");
@@ -183,17 +216,54 @@ namespace UI
             }
 
             bool finished = _controller.Phase == BattlePhase.Finished;
-            _attack.SetEnabled(_controller.Phase == BattlePhase.ChoosingAction);
+            _attack.SetEnabled(_controller.Phase == BattlePhase.ChoosingAction &&
+                _controller.CanUseAbility(_controller.CurrentUnit, _controller.GetConfig(_controller.CurrentUnit).BasicAttack));
+            RenderSkills();
             _cancel.style.display = _controller.Phase == BattlePhase.ChoosingTarget ? DisplayStyle.Flex : DisplayStyle.None;
+            bool multiple = _controller.Phase == BattlePhase.ChoosingTarget && _controller.SelectedAbility.Config.IsMultipleTarget;
+            _confirm.style.display = multiple ? DisplayStyle.Flex : DisplayStyle.None;
+            _confirm.SetEnabled(_controller.CanConfirmTargets);
             _continue.style.display = finished ? DisplayStyle.Flex : DisplayStyle.None;
             _continue.text = _controller.Model.EnemiesDefeated ? "Продолжить" : "В начало локации";
             string prompt = finished
                 ? (_controller.Model.EnemiesDefeated ? "Победа!" : "Поражение")
                 : $"Ход: {_controller.GetUnitName(_controller.CurrentUnit)} · Цикл {_controller.Cycle}";
             if (_controller.Phase == BattlePhase.ChoosingTarget)
-                prompt += " · Выберите противника справа";
+            {
+                bool allies = _controller.SelectedAbility.Config.Target == AbilityTarget.SingleAlly ||
+                    _controller.SelectedAbility.Config.Target == AbilityTarget.MultipleAllies;
+                prompt += allies ? " · Выберите союзника снизу" : " · Выберите противника справа";
+                if (multiple) prompt += $" · {_controller.SelectedTargets.Count}/{_controller.SelectedAbility.Config.MaxTargets}";
+            }
             _root.Q<Label>("battle-prompt").text = prompt;
             _root.Q<Label>("battle-log").text = string.Join("\n", _controller.Log);
+        }
+
+        private void RenderSkills()
+        {
+            var menu = _root.Q("skill-list");
+            menu.Clear();
+            var unit = _controller.CurrentUnit;
+            bool canChoose = _controller.Phase == BattlePhase.ChoosingAction && unit != null;
+            var skills = unit == null ? new List<AbilityState>() : _controller.GetAbilities(unit)
+                .Where(state => state.Config != _controller.GetConfig(unit).BasicAttack && state.IsAllowed).ToList();
+            _skills.SetEnabled(canChoose && skills.Count > 0);
+            menu.style.display = _showSkills && canChoose ? DisplayStyle.Flex : DisplayStyle.None;
+            foreach (var state in skills)
+            {
+                var ability = state.Config;
+                string text = ability.DisplayName;
+                if (state.IsExhausted) text += " · использовано";
+                else if (state.GetCooldownRemaining(_controller.Cycle) > 0)
+                    text += $" · откат: {state.GetCooldownRemaining(_controller.Cycle)}";
+                var button = new Button(() =>
+                {
+                    _showSkills = false;
+                    _controller.ChooseAbility(ability);
+                }) { text = text };
+                button.SetEnabled(canChoose && _controller.CanUseAbility(unit, ability));
+                menu.Add(button);
+            }
         }
 
         private void AddTurn(VisualElement queue, BattleUnit unit, int cycle, bool current)

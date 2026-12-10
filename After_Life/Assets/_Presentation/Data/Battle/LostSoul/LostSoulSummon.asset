@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd5822938ff542e3bd45904512ae27d4, type: 3}
+  m_Name: LostSoulSummon
+  m_EditorClassIdentifier: AfterLife.Battle::Battle.Data.AbilityConfigSO
+  <DisplayName>k__BackingField: "\u041F\u0440\u0438\u0437\u044B\u0432 \u043A\u043E\u043F\u0438\u0438"
+  <Target>k__BackingField: 2
+  <MaxTargets>k__BackingField: 1
+  <HitCount>k__BackingField: 1
+  <CooldownCycles>k__BackingField: 0
+  <PreparationTurns>k__BackingField: 0
+  <PreparationText>k__BackingField:
+  <MaxUsesPerBattle>k__BackingField: 1
+  <AvailableToSummoned>k__BackingField: 0
+  <Effects>k__BackingField:
+  - {fileID: 11400000, guid: 5c8e59deb672d7c4fb682cc7070129c0, type: 2}

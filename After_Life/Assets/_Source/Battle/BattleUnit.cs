@@ -17,6 +17,7 @@ namespace Battle
         public int Speed { get; }
         public int Attack { get; }
         public bool IsAlive => CurrentHealth > 0;
+        public bool IsSummoned { get; }
         public float WrongTargetChance { get; private set; }
         public int ConfusionCycles => _confusionCycles + (_confusionActiveThisTurn ? 1 : 0);
         public bool HasConfusion => ConfusionCycles > 0;
@@ -24,7 +25,7 @@ namespace Battle
         public int DefenseReductionCycles => _defenseReductionCycles + (_defenseReductionActive ? 1 : 0);
         public bool HasDefenseReduction => DefenseReductionCycles > 0;
 
-        public BattleUnit(BattleTeam team, int maxHealth, int defense, int speed, int attack = 0)
+        public BattleUnit(BattleTeam team, int maxHealth, int defense, int speed, int attack = 0, bool summoned = false)
         {
             if (!Enum.IsDefined(typeof(BattleTeam), team))
                 throw new ArgumentOutOfRangeException(nameof(team));
@@ -47,6 +48,7 @@ namespace Battle
             BaseDefense = defense;
             Speed = speed;
             Attack = attack;
+            IsSummoned = summoned;
         }
 
         public void TakeDamage(int damage)
@@ -65,6 +67,14 @@ namespace Battle
                 throw new ArgumentOutOfRangeException(nameof(cycles));
             WrongTargetChance = wrongTargetChance;
             _confusionCycles = Math.Max(_confusionCycles, cycles);
+        }
+
+        public void Heal(int amount)
+        {
+            if (amount < 0)
+                throw new ArgumentOutOfRangeException(nameof(amount));
+            if (IsAlive)
+                CurrentHealth += Math.Min(MaxHealth - CurrentHealth, amount);
         }
 
         public void BeginTurn()

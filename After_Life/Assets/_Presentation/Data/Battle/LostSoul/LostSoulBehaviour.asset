@@ -12,8 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ad6ce43f60d9dd4eb0fe809570c6a15, type: 3}
   m_Name: LostSoulBehaviour
   m_EditorClassIdentifier: AfterLife.Battle::Battle.Data.LostSoulBehaviourSO
-  <ConfusionChance>k__BackingField: 0.3
-  <WrongTargetChance>k__BackingField: 0.25
-  <ConfusionDuration>k__BackingField: 1
   <SummonInterval>k__BackingField: 3
-  <MaxEnemies>k__BackingField: 4
+  <SummonAbility>k__BackingField: {fileID: 11400000, guid: d85ef7bad13b0364385a13aa00c5f729, type: 2}

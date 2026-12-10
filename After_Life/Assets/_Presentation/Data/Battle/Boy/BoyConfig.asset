@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 554653bbd0010ee43a4e038bb924e61c, type: 3}
   m_Name: BoyConfig
   m_EditorClassIdentifier: AfterLife.Battle::Battle.Data.UnitConfigSO
-  <DisplayName>k__BackingField: Мальчик
+  <DisplayName>k__BackingField: "\u041C\u0430\u043B\u044C\u0447\u0438\u043A"
   <Portrait>k__BackingField: {fileID: 0}
   <VisualPrefab>k__BackingField: {fileID: 6292281982196271253, guid: 8722b109570a8d8449f30305b4f311a8, type: 3}
   <Team>k__BackingField: 0
@@ -21,3 +21,5 @@ MonoBehaviour:
   <Speed>k__BackingField: 110
   <Attack>k__BackingField: 0
   <BasicAttack>k__BackingField: {fileID: 11400000, guid: b4b31f29d24c4f84ad3a1c06f729c301, type: 2}
+  <Skills>k__BackingField: []
+  <Behaviour>k__BackingField: {fileID: 0}
