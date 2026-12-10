@@ -703,58 +703,74 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1192455554}
     m_Modifications:
-    - target: {fileID: 777950564144808793, guid: 9f5fcc6c1bac4604ca39f73b45c37e1c, type: 3}
+    - target: {fileID: 224908265474866970, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
+      propertyPath: m_Name
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 2925685525370728642, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 16.61
       objectReference: {fileID: 0}
-    - target: {fileID: 777950564144808793, guid: 9f5fcc6c1bac4604ca39f73b45c37e1c, type: 3}
+    - target: {fileID: 2925685525370728642, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 777950564144808793, guid: 9f5fcc6c1bac4604ca39f73b45c37e1c, type: 3}
+    - target: {fileID: 2925685525370728642, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
       propertyPath: m_LocalPosition.z
       value: 31.52
       objectReference: {fileID: 0}
-    - target: {fileID: 777950564144808793, guid: 9f5fcc6c1bac4604ca39f73b45c37e1c, type: 3}
+    - target: {fileID: 2925685525370728642, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 777950564144808793, guid: 9f5fcc6c1bac4604ca39f73b45c37e1c, type: 3}
+    - target: {fileID: 2925685525370728642, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 777950564144808793, guid: 9f5fcc6c1bac4604ca39f73b45c37e1c, type: 3}
+    - target: {fileID: 2925685525370728642, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 777950564144808793, guid: 9f5fcc6c1bac4604ca39f73b45c37e1c, type: 3}
+    - target: {fileID: 2925685525370728642, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 777950564144808793, guid: 9f5fcc6c1bac4604ca39f73b45c37e1c, type: 3}
+    - target: {fileID: 2925685525370728642, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 777950564144808793, guid: 9f5fcc6c1bac4604ca39f73b45c37e1c, type: 3}
+    - target: {fileID: 2925685525370728642, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 777950564144808793, guid: 9f5fcc6c1bac4604ca39f73b45c37e1c, type: 3}
+    - target: {fileID: 2925685525370728642, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2400069466218974337, guid: 9f5fcc6c1bac4604ca39f73b45c37e1c, type: 3}
-      propertyPath: m_Name
-      value: LostSouls
+    - target: {fileID: 4127718465852505420, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
+      propertyPath: <DisplayName>k__BackingField
+      value: "\u0417\u0430\u0431\u043B\u0443\u0434\u0448\u0438\u0435 \u0434\u0443\u0448\u0438"
       objectReference: {fileID: 0}
+    - target: {fileID: 4127718465852505420, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
+      propertyPath: <Enemies>k__BackingField.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4127718465852505420, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
+      propertyPath: '<Enemies>k__BackingField.Array.data[0]'
+      value:
+      objectReference: {fileID: 11400000, guid: 8f047fec234d6a340a8007278607af70, type: 2}
+    - target: {fileID: 4127718465852505420, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
+      propertyPath: '<Enemies>k__BackingField.Array.data[1]'
+      value:
+      objectReference: {fileID: 11400000, guid: 8f047fec234d6a340a8007278607af70, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9f5fcc6c1bac4604ca39f73b45c37e1c, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
 --- !u!4 &805570976 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 777950564144808793, guid: 9f5fcc6c1bac4604ca39f73b45c37e1c, type: 3}
+  m_CorrespondingSourceObject: {fileID: 2925685525370728642, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
   m_PrefabInstance: {fileID: 531717759}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &832575517
@@ -1339,9 +1355,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4127718465852505420, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
-      propertyPath: <Config>k__BackingField
+      propertyPath: <DisplayName>k__BackingField
+      value: "\u0417\u0430\u0431\u043B\u0443\u0434\u0448\u0438\u0435 \u0434\u0443\u0448\u0438"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4127718465852505420, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
+      propertyPath: <Enemies>k__BackingField.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4127718465852505420, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
+      propertyPath: '<Enemies>k__BackingField.Array.data[0]'
       value:
-      objectReference: {fileID: 11400000, guid: 0e7287ebb7c2b9c43a743e1e280cc5d9, type: 2}
+      objectReference: {fileID: 11400000, guid: 8f047fec234d6a340a8007278607af70, type: 2}
+    - target: {fileID: 4127718465852505420, guid: db3b703d6d3eeca43bc522d44677774c, type: 3}
+      propertyPath: '<Enemies>k__BackingField.Array.data[1]'
+      value:
+      objectReference: {fileID: 11400000, guid: 8f047fec234d6a340a8007278607af70, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

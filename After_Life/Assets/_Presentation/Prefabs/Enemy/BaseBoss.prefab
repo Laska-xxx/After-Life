@@ -72,7 +72,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 245ffa15a8956a64f9c7802f697fe81d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AfterLife.Gameplay::Gameplay.BattleEncounter
-  <Config>k__BackingField: {fileID: 11400000, guid: 70719c0d754029442a382b622991b58f, type: 2}
+  <DisplayName>k__BackingField:
+  <Enemies>k__BackingField:
+  - {fileID: 11400000, guid: 8454ea68582d43f3986da44bd6581ede, type: 2}
+  <Boss>k__BackingField: {fileID: 11400000, guid: 8454ea68582d43f3986da44bd6581ede, type: 2}
 --- !u!114 &986804639310112299
 MonoBehaviour:
   m_ObjectHideFlags: 0

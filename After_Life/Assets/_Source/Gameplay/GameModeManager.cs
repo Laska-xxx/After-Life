@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using Battle;
-using Battle.Data;
 using Core;
 using Cysharp.Threading.Tasks;
 using Dialogue;
@@ -118,7 +117,7 @@ namespace Gameplay
 
         public async UniTask<bool> EnterBattle(BattleEncounter encounter)
         {
-            if (IsTransitioning || Mode != GameMode.Exploration || encounter == null || encounter.Config == null || encounter.IsCompleted)
+            if (IsTransitioning || Mode != GameMode.Exploration || encounter == null || !encounter.IsConfigured || encounter.IsCompleted)
                 return false;
 
             if (!Application.CanStreamedLevelBeLoaded(battleSceneName))
@@ -140,7 +139,7 @@ namespace Gameplay
                     item.SetActive(false);
 
                 await _sceneLoader.LoadSceneAsync(battleSceneName, LoadSceneMode.Additive,
-                    container => container.Bind<EncounterConfigSO>().FromInstance(encounter.Config).AsSingle(), LoadSceneRelationship.Child);
+                    container => container.Bind<BattleEncounter>().FromInstance(encounter).AsSingle(), LoadSceneRelationship.Child);
 
                 _battleScene = SceneManager.GetSceneByName(battleSceneName);
                 var context = _battleScene.GetRootGameObjects()

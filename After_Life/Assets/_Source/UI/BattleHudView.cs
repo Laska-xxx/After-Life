@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Battle;
-using Battle.Data;
 using Cysharp.Threading.Tasks;
 using Gameplay;
 using UnityEngine;
@@ -17,7 +16,7 @@ namespace UI
 
         private BattleController _controller;
         private GameModeManager _gameModeManager;
-        private EncounterConfigSO _encounter;
+        private BattleEncounter _encounter;
         private VisualElement _root;
         private readonly Dictionary<BattleUnit, VisualElement> _cards = new Dictionary<BattleUnit, VisualElement>();
         private readonly Dictionary<BattleUnit, Button> _targets = new Dictionary<BattleUnit, Button>();
@@ -30,7 +29,7 @@ namespace UI
         private bool _connected;
 
         [Inject]
-        private void Init(BattleController controller, GameModeManager gameModeManager, EncounterConfigSO encounter)
+        private void Init(BattleController controller, GameModeManager gameModeManager, BattleEncounter encounter)
         {
             _controller = controller;
             _gameModeManager = gameModeManager;

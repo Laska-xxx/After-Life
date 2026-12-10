@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+using Battle;
 using Battle.Data;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -7,14 +10,19 @@ namespace Gameplay
 {
     public class BattleEncounter : MonoBehaviour
     {
-        [field: SerializeField] public EncounterConfigSO Config { get; private set; }
+        [field: SerializeField] public string DisplayName { get; private set; }
+        [field: SerializeField] public List<UnitConfigSO> Enemies { get; private set; } = new List<UnitConfigSO>();
+        [field: SerializeField] public UnitConfigSO Boss { get; private set; }
 
         private GameModeManager _gameModeManager;
         private bool _entering;
         private bool _completed;
 
         public bool IsCompleted => _completed;
-        public bool CanStartBattle => Application.isPlaying && isActiveAndEnabled && Config != null &&
+        public bool IsConfigured => Enemies != null && Enemies.Count > 0 &&
+            Enemies.All(unit => unit != null && unit.Team == BattleTeam.Enemies) &&
+            (Boss == null || Enemies.Contains(Boss));
+        public bool CanStartBattle => Application.isPlaying && isActiveAndEnabled && IsConfigured &&
             !_entering && !_completed && _gameModeManager != null && !_gameModeManager.IsTransitioning &&
             _gameModeManager.Mode == GameMode.Exploration;
 
