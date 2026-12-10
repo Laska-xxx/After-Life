@@ -10,9 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fd5822938ff542e3bd45904512ae27d4, type: 3}
-  m_Name: GirlBasicAttack
+  m_Name: BoyBasicAttack
   m_EditorClassIdentifier: AfterLife.Battle::Battle.Data.AbilityConfigSO
   <DisplayName>k__BackingField: "\u0410\u0442\u0430\u043A\u0430"
+  <Description>k__BackingField: "10% \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0433\u043E
+    HP \u043C\u0430\u043B\u044C\u0447\u0438\u043A\u0430. \u0421\u043D\u0438\u0436\u0430\u0435\u0442
+    \u0437\u0430\u0449\u0438\u0442\u0443 \u0446\u0435\u043B\u0438 \u043D\u0430 15%
+    \u043D\u0430 2 \u0446\u0438\u043A\u043B\u0430."
   <Target>k__BackingField: 0
   <MaxTargets>k__BackingField: 1
   <HitCount>k__BackingField: 1
@@ -22,4 +26,5 @@ MonoBehaviour:
   <MaxUsesPerBattle>k__BackingField: 0
   <AvailableToSummoned>k__BackingField: 1
   <Effects>k__BackingField:
-  - {fileID: 11400000, guid: b820a2fa4c8ca99438fbd6182d703d59, type: 2}
+  - {fileID: 11400000, guid: 9ee80ca96caf3104387d591e63a8f93f, type: 2}
+  - {fileID: 11400000, guid: 328c413eb5504d84985dc67028a8af95, type: 2}

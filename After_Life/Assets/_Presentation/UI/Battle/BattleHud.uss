@@ -114,7 +114,14 @@
     padding-left: 12px;
     padding-right: 12px;
     font-size: 20px;
+    background-color: rgb(63, 66, 69);
+    border-width: 2px;
+    border-color: rgb(145, 139, 122);
+    color: rgb(240, 237, 225);
 }
+#skill-list Button:hover { background-color: rgb(90, 84, 65); }
+#skill-list Button:focus { border-color: rgb(224, 192, 115); }
+#skill-list Button:disabled { opacity: 0.4; }
 #enemy-targets Button.selected-target {
     border-width: 2px;
     border-color: rgb(102, 204, 255);

@@ -98,7 +98,7 @@ namespace Battle
 
         private bool HasApplicableEffect(BattleController battle, AbilityState state, IReadOnlyList<BattleUnit> targets)
         {
-            var context = new AbilityContext(battle, state.Owner, _damageCalculator, _random);
+            var context = new AbilityContext(battle, state.Owner, _damageCalculator, _random, state.Config);
             return state.Config.Effects.Any(effect => EffectCandidates(context, effect, targets).Any());
         }
 
@@ -115,10 +115,11 @@ namespace Battle
                     battle.AddLog($"Растерянность: {battle.GetUnitName(state.Owner)} атакует {battle.GetUnitName(targets[0])}");
                 }
             }
-            var context = new AbilityContext(battle, state.Owner, _damageCalculator, _random);
+            var context = new AbilityContext(battle, state.Owner, _damageCalculator, _random, state.Config);
             battle.AddLog($"{battle.GetUnitName(state.Owner)}: {state.Config.DisplayName}");
             for (int hit = 0; hit < state.Config.HitCount && state.Owner.IsAlive; hit++)
             {
+                context.HitIndex = hit;
                 foreach (var effect in state.Config.Effects)
                 {
                     var candidates = EffectCandidates(context, effect, targets).ToArray();
@@ -139,7 +140,7 @@ namespace Battle
         private static IEnumerable<BattleUnit> EffectCandidates(AbilityContext context, AbilityEffectSO effect, IReadOnlyList<BattleUnit> targets)
         {
             var candidates = effect.Target == EffectTarget.User ? new[] { context.User } : targets;
-            return candidates.Where(target => target.IsAlive && effect.CanApply(context, target));
+            return candidates.Where(target => effect.CanApply(context, target));
         }
     }
 }

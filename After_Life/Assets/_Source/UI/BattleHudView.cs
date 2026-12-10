@@ -169,21 +169,10 @@ namespace UI
                 card.EnableInClassList("defeated-hero", !unit.IsAlive);
                 SetHealth(pair.Value.Q<ProgressBar>("health-bar"), unit);
                 var status = pair.Value.Q<Label>("hero-status");
-                var statuses = new List<string>();
-                var descriptions = new List<string>();
-                if (unit.HasConfusion)
-                {
-                    statuses.Add($"Растерянность · {unit.ConfusionCycles} цикл.");
-                    descriptions.Add($"Шанс {Mathf.RoundToInt(unit.WrongTargetChance * 100f)}% атаковать другую живую цель, включая себя и союзников.");
-                }
-                if (unit.HasDefenseReduction)
-                {
-                    statuses.Add($"Защита -{unit.DefenseReductionPercent}% · {unit.DefenseReductionCycles} цикл.");
-                    descriptions.Add($"Защита: {unit.Defense} вместо {unit.BaseDefense}. Повторное ослабление обновляет длительность.");
-                }
+                var statuses = GetStatuses(unit);
                 status.text = string.Join("\n", statuses);
                 status.style.display = statuses.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-                status.tooltip = string.Join("\n", descriptions);
+                status.tooltip = $"Атака: {unit.Attack}, защита: {unit.Defense}\n" + status.text;
             }
 
             var boss = _controller.Model.Units.FirstOrDefault(unit => unit.Team == BattleTeam.Enemies &&
@@ -201,6 +190,8 @@ namespace UI
                 var intent = _controller.GetIntent(pair.Key, _controller.Cycle);
                 pair.Value.text = $"{_controller.GetUnitName(pair.Key)} · {pair.Key.CurrentHealth}/{pair.Key.MaxHealth}" +
                     (string.IsNullOrEmpty(intent) ? string.Empty : "\n" + intent);
+                var statuses = GetStatuses(pair.Key);
+                if (statuses.Count > 0) pair.Value.text += "\n" + string.Join("\n", statuses);
                 pair.Value.style.display = pair.Key.IsAlive ? DisplayStyle.Flex : DisplayStyle.None;
                 pair.Value.SetEnabled(_controller.CanTarget(pair.Key));
                 pair.Value.EnableInClassList("selected-target", _controller.SelectedTargets.Contains(pair.Key));
@@ -260,7 +251,7 @@ namespace UI
                 {
                     _showSkills = false;
                     _controller.ChooseAbility(ability);
-                }) { text = text };
+                }) { text = text, tooltip = ability.Description };
                 button.SetEnabled(canChoose && _controller.CanUseAbility(unit, ability));
                 menu.Add(button);
             }
@@ -274,6 +265,19 @@ namespace UI
             label.AddToClassList("turn-entry");
             label.EnableInClassList("current-turn", current);
             queue.Add(label);
+        }
+
+        private static List<string> GetStatuses(BattleUnit unit)
+        {
+            var statuses = new List<string>();
+            if (unit.HasConfusion) statuses.Add($"Растерянность · {unit.ConfusionCycles} цикл.");
+            if (unit.HasDefenseReduction) statuses.Add($"Защита -{unit.DefenseReductionPercent}% · {unit.DefenseReductionCycles} цикл.");
+            if (unit.AttackBuffPercent > 0)
+                statuses.Add($"Атака +{unit.AttackBuffPercent}% · {unit.StatBuffs.Where(buff => buff.AttackPercent == unit.AttackBuffPercent).Max(buff => buff.DisplayCycles)} цикл.");
+            if (unit.DefenseBuffPercent > 0)
+                statuses.Add($"Защита +{unit.DefenseBuffPercent}% · {unit.StatBuffs.Where(buff => buff.DefensePercent == unit.DefenseBuffPercent).Max(buff => buff.DisplayCycles)} цикл.");
+            if (unit.HasBleeding) statuses.Add($"Кровотечение ×{unit.Bleeding.Count}");
+            return statuses;
         }
 
         private static void SetHealth(ProgressBar bar, BattleUnit unit)

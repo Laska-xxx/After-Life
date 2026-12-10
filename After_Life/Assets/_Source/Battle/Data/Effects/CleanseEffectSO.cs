@@ -11,13 +11,14 @@ namespace Battle.Data
         public int Count { get; private set; }
         public override bool IsConfigured => base.IsConfigured && Count >= 0;
         public override bool CanApply(AbilityContext context, BattleUnit target) => target.IsAlive &&
-            (target.HasConfusion || target.HasDefenseReduction);
+            (target.CanCleanseConfusion || target.CanCleanseDefenseReduction || target.CanCleanseBleeding);
 
         public override void Apply(AbilityContext context, BattleUnit target)
         {
             var effects = new List<Action>();
-            if (target.HasConfusion) effects.Add(target.ClearConfusion);
-            if (target.HasDefenseReduction) effects.Add(target.ClearDefenseReduction);
+            if (target.CanCleanseConfusion) effects.Add(target.ClearConfusion);
+            if (target.CanCleanseDefenseReduction) effects.Add(target.ClearDefenseReduction);
+            if (target.CanCleanseBleeding) effects.Add(() => target.ClearBleeding(true));
             int count = Count == 0 ? effects.Count : Math.Min(Count, effects.Count);
             for (int i = 0; i < count; i++)
             {

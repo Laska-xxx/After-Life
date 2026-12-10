@@ -15,6 +15,7 @@ namespace Battle
         private readonly Dictionary<UnitConfigSO, int> _configCounts = new Dictionary<UnitConfigSO, int>();
         private readonly List<BattleUnit> _selectedTargets = new List<BattleUnit>();
         private readonly AbilityExecutor _executor;
+        private readonly DamageCalculator _damageCalculator;
         private readonly Random _random;
         private readonly List<string> _log = new List<string>();
         private TurnQueue _queue;
@@ -45,6 +46,7 @@ namespace Battle
             if (enemies.Any(config => config.Behaviour != null && !config.Behaviour.CanJoinEncounter(enemies)))
                 throw new ArgumentException("Состав противников не соответствует условиям их появления.", nameof(configs));
             _random = random ?? throw new ArgumentNullException(nameof(random));
+            _damageCalculator = damageCalculator ?? throw new ArgumentNullException(nameof(damageCalculator));
             _executor = new AbilityExecutor(damageCalculator, _random);
         }
 
@@ -181,6 +183,12 @@ namespace Battle
             {
                 CurrentUnit = unit;
                 unit.BeginTurn();
+                ApplyBleeding(unit);
+                if (!unit.IsAlive)
+                {
+                    unit.CompleteTurn();
+                    continue;
+                }
                 var preparing = _abilities[unit].FirstOrDefault(state => state.IsPreparing);
                 if (preparing != null)
                 {
@@ -223,6 +231,14 @@ namespace Battle
             if (!Model.IsFinished && unit.IsAlive && _behaviours.TryGetValue(unit, out var behaviour))
                 behaviour.AfterAction(this, unit, Cycle);
             unit.CompleteTurn();
+        }
+
+        private void ApplyBleeding(BattleUnit unit)
+        {
+            if (!unit.HasBleeding) return;
+            int damage = _damageCalculator.Calculate(unit.TickBleeding(), unit.Defense);
+            unit.TakeDamage(damage);
+            AddLog($"{GetUnitName(unit)}: кровотечение — {damage} урона");
         }
 
         internal bool TryUseAbility(BattleUnit unit, AbilityConfigSO ability, IReadOnlyList<BattleUnit> targets = null)

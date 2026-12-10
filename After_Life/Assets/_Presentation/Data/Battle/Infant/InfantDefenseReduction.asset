@@ -16,3 +16,6 @@ MonoBehaviour:
   <Target>k__BackingField: 0
   <Percent>k__BackingField: 15
   <Duration>k__BackingField: 2
+  <CanCleanse>k__BackingField: 1
+  <OnlyLastHit>k__BackingField: 0
+  <RequireExistingBleeding>k__BackingField: 0

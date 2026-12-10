@@ -16,3 +16,4 @@ MonoBehaviour:
   <Target>k__BackingField: 0
   <WrongTargetChance>k__BackingField: 0.25
   <Duration>k__BackingField: 1
+  <CanCleanse>k__BackingField: 1

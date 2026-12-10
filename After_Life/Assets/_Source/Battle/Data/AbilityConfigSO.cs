@@ -9,6 +9,7 @@ namespace Battle.Data
     public class AbilityConfigSO : ScriptableObject
     {
         [field: SerializeField] public string DisplayName { get; private set; }
+        [field: SerializeField, TextArea] public string Description { get; private set; }
         [field: SerializeField] public AbilityTarget Target { get; private set; }
         [field: SerializeField, Min(1)] public int MaxTargets { get; private set; } = 1;
         [field: SerializeField, Min(1)] public int HitCount { get; private set; } = 1;
