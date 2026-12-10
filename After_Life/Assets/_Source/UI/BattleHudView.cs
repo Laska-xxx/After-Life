@@ -137,9 +137,21 @@ namespace UI
                 card.EnableInClassList("defeated-hero", !unit.IsAlive);
                 SetHealth(pair.Value.Q<ProgressBar>("health-bar"), unit);
                 var status = pair.Value.Q<Label>("hero-status");
-                status.text = unit.HasConfusion ? $"Растерянность · {unit.ConfusionCycles} цикл." : string.Empty;
-                status.style.display = unit.HasConfusion ? DisplayStyle.Flex : DisplayStyle.None;
-                status.tooltip = $"Шанс {Mathf.RoundToInt(unit.WrongTargetChance * 100f)}% атаковать другую живую цель, включая себя и союзников.";
+                var statuses = new List<string>();
+                var descriptions = new List<string>();
+                if (unit.HasConfusion)
+                {
+                    statuses.Add($"Растерянность · {unit.ConfusionCycles} цикл.");
+                    descriptions.Add($"Шанс {Mathf.RoundToInt(unit.WrongTargetChance * 100f)}% атаковать другую живую цель, включая себя и союзников.");
+                }
+                if (unit.HasDefenseReduction)
+                {
+                    statuses.Add($"Защита -{unit.DefenseReductionPercent}% · {unit.DefenseReductionCycles} цикл.");
+                    descriptions.Add($"Защита: {unit.Defense} вместо {unit.BaseDefense}. Повторное ослабление обновляет длительность.");
+                }
+                status.text = string.Join("\n", statuses);
+                status.style.display = statuses.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+                status.tooltip = string.Join("\n", descriptions);
             }
 
             var boss = _controller.Model.Units.FirstOrDefault(unit => unit.Team == BattleTeam.Enemies &&

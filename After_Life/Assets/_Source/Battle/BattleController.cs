@@ -35,6 +35,9 @@ namespace Battle
             if (!_configs.Any(config => config.Team == BattleTeam.Heroes) ||
                 !_configs.Any(config => config.Team == BattleTeam.Enemies))
                 throw new ArgumentException("Для боя нужны обе команды.", nameof(configs));
+            var enemies = _configs.Where(config => config.Team == BattleTeam.Enemies).ToArray();
+            if (enemies.Any(config => config.Behaviour != null && !config.Behaviour.CanJoinEncounter(enemies)))
+                throw new ArgumentException("Состав противников не соответствует условиям их появления.", nameof(configs));
 
             _damageCalculator = damageCalculator ?? throw new ArgumentNullException(nameof(damageCalculator));
             _random = random ?? throw new ArgumentNullException(nameof(random));
@@ -136,6 +139,12 @@ namespace Battle
                     return;
                 }
 
+                if (_behaviours.TryGetValue(unit, out var behaviour) && behaviour.TryTakeTurn(this, unit, Cycle))
+                {
+                    unit.CompleteTurn();
+                    continue;
+                }
+
                 var targets = Model.Units.Where(candidate => candidate.Team == BattleTeam.Heroes && candidate.IsAlive).ToArray();
                 Attack(unit, targets[_random.Next(targets.Length)]);
             }
@@ -155,13 +164,18 @@ namespace Battle
                     AddLog($"Растерянность: {GetUnitName(attacker)} атакует {GetUnitName(target)}");
                 }
             }
+            DealDamage(attacker, target);
+            if (_behaviours.TryGetValue(attacker, out var behaviour) && attacker.IsAlive)
+                behaviour.AfterAttack(this, attacker, target, Cycle);
+            attacker.CompleteTurn();
+        }
+
+        internal void DealDamage(BattleUnit attacker, BattleUnit target)
+        {
             int baseDamage = GetConfig(attacker).GetBaseAttackDamage(attacker, target);
             int damage = _damageCalculator.Calculate(baseDamage, target.Defense);
             target.TakeDamage(damage);
             AddLog($"{GetUnitName(attacker)} → {GetUnitName(target)}: {damage}");
-            if (_behaviours.TryGetValue(attacker, out var behaviour) && attacker.IsAlive)
-                behaviour.AfterAttack(this, attacker, target, Cycle);
-            attacker.CompleteTurn();
         }
 
         private void RegisterUnit(BattleUnit unit, UnitConfigSO config, bool summoned)

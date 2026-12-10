@@ -21,6 +21,7 @@ namespace Gameplay
         public bool IsCompleted => _completed;
         public bool IsConfigured => Enemies != null && Enemies.Count > 0 &&
             Enemies.All(unit => unit != null && unit.Team == BattleTeam.Enemies) &&
+            Enemies.All(unit => unit.Behaviour == null || unit.Behaviour.CanJoinEncounter(Enemies)) &&
             (Boss == null || Enemies.Contains(Boss));
         public bool CanStartBattle => Application.isPlaying && isActiveAndEnabled && IsConfigured &&
             !_entering && !_completed && _gameModeManager != null && !_gameModeManager.IsTransitioning &&
