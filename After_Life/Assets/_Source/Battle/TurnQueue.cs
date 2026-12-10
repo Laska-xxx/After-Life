@@ -6,7 +6,8 @@ namespace Battle
 {
     public class TurnQueue
     {
-        private readonly BattleUnit[] _units;
+        private List<BattleUnit> _units;
+        private readonly List<BattleUnit> _pendingUnits = new List<BattleUnit>();
         private int _nextIndex;
 
         public int Cycle { get; private set; } = 1;
@@ -25,19 +26,31 @@ namespace Battle
 
             _units = participants.OrderByDescending(unit => unit.Speed)
                 .ThenBy(unit => unit.Team)
-                .ToArray();
+                .ToList();
+        }
+
+        public void AddUnit(BattleUnit unit)
+        {
+            if (unit == null)
+                throw new ArgumentNullException(nameof(unit));
+            if (_units.Contains(unit) || _pendingUnits.Contains(unit))
+                throw new ArgumentException("Участник уже находится в очереди.", nameof(unit));
+            _pendingUnits.Add(unit);
         }
 
         public bool TryGetNext(out BattleUnit unit)
         {
             unit = null;
-            if (!_units.Any(participant => participant.IsAlive))
+            if (!_units.Concat(_pendingUnits).Any(participant => participant.IsAlive))
                 return false;
 
             while (true)
             {
-                if (_nextIndex == _units.Length)
+                if (_nextIndex == _units.Count)
                 {
+                    _units = _units.Concat(_pendingUnits).OrderByDescending(participant => participant.Speed)
+                        .ThenBy(participant => participant.Team).ToList();
+                    _pendingUnits.Clear();
                     _nextIndex = 0;
                     Cycle++;
                 }
@@ -54,22 +67,35 @@ namespace Battle
 
         public IReadOnlyList<BattleUnit> GetUpcoming(int count)
         {
+            return GetUpcomingTurns(count).Select(turn => turn.Unit).ToList();
+        }
+
+        public IReadOnlyList<BattleTurn> GetUpcomingTurns(int count)
+        {
             if (count < 0)
                 throw new ArgumentOutOfRangeException(nameof(count));
 
-            var upcoming = new List<BattleUnit>();
-            if (!_units.Any(unit => unit.IsAlive))
+            var upcoming = new List<BattleTurn>();
+            if (!_units.Concat(_pendingUnits).Any(unit => unit.IsAlive))
                 return upcoming;
 
             int index = _nextIndex;
+            int cycle = Cycle;
+            var units = _units.ToList();
+            var pending = _pendingUnits.ToList();
             while (upcoming.Count < count)
             {
-                if (index == _units.Length)
+                if (index == units.Count)
+                {
+                    units = units.Concat(pending).OrderByDescending(unit => unit.Speed).ThenBy(unit => unit.Team).ToList();
+                    pending.Clear();
                     index = 0;
+                    cycle++;
+                }
 
-                var unit = _units[index++];
+                var unit = units[index++];
                 if (unit.IsAlive)
-                    upcoming.Add(unit);
+                    upcoming.Add(new BattleTurn(unit, cycle));
             }
 
             return upcoming;

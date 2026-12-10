@@ -14,6 +14,7 @@ namespace Battle.Data
         [field: SerializeField, Min(0)] public int Speed { get; private set; }
         [field: SerializeField, Min(0)] public int Attack { get; private set; }
         [field: SerializeField] public AbilityConfigSO BasicAttack { get; private set; }
+        [field: SerializeField] public EnemyBehaviourSO Behaviour { get; private set; }
 
         public int GetBaseAttackDamage(BattleUnit attacker, BattleUnit target)
         {

@@ -9,6 +9,9 @@ namespace Battle
     {
         private readonly UnitConfigSO[] _configs;
         private readonly Dictionary<BattleUnit, UnitConfigSO> _unitConfigs = new Dictionary<BattleUnit, UnitConfigSO>();
+        private readonly Dictionary<BattleUnit, EnemyBehaviour> _behaviours = new Dictionary<BattleUnit, EnemyBehaviour>();
+        private readonly Dictionary<BattleUnit, int> _unitNumbers = new Dictionary<BattleUnit, int>();
+        private readonly Dictionary<UnitConfigSO, int> _configCounts = new Dictionary<UnitConfigSO, int>();
         private readonly DamageCalculator _damageCalculator;
         private readonly Random _random;
         private readonly List<string> _log = new List<string>();
@@ -39,7 +42,17 @@ namespace Battle
 
         public UnitConfigSO GetConfig(BattleUnit unit) => _unitConfigs[unit];
 
+        public string GetUnitName(BattleUnit unit)
+        {
+            var config = GetConfig(unit);
+            return _configCounts[config] > 1 ? $"{config.DisplayName} {_unitNumbers[unit]}" : config.DisplayName;
+        }
+
+        public string GetIntent(BattleUnit unit, int cycle) =>
+            _behaviours.TryGetValue(unit, out var behaviour) ? behaviour.GetIntent(cycle) : string.Empty;
+
         public IReadOnlyList<BattleUnit> GetUpcoming(int count) => _queue.GetUpcoming(count);
+        public IReadOnlyList<BattleTurn> GetUpcomingTurns(int count) => _queue.GetUpcomingTurns(count);
 
         public void StartBattle()
         {
@@ -53,8 +66,11 @@ namespace Battle
             try
             {
                 _unitConfigs.Clear();
+                _behaviours.Clear();
+                _unitNumbers.Clear();
+                _configCounts.Clear();
                 for (int i = 0; i < units.Length; i++)
-                    _unitConfigs.Add(units[i], _configs[i]);
+                    RegisterUnit(units[i], _configs[i], false);
                 Model = model;
                 _queue = new TurnQueue(units);
                 _log.Clear();
@@ -113,6 +129,7 @@ namespace Battle
             while (!Model.IsFinished && _queue.TryGetNext(out var unit))
             {
                 CurrentUnit = unit;
+                unit.BeginTurn();
                 if (unit.Team == BattleTeam.Heroes)
                 {
                     Phase = BattlePhase.ChoosingAction;
@@ -129,10 +146,53 @@ namespace Battle
 
         private void Attack(BattleUnit attacker, BattleUnit target)
         {
+            if (attacker.HasConfusion && _random.NextDouble() < attacker.WrongTargetChance)
+            {
+                var alternatives = Model.Units.Where(unit => unit.IsAlive && unit != target).ToArray();
+                if (alternatives.Length > 0)
+                {
+                    target = alternatives[_random.Next(alternatives.Length)];
+                    AddLog($"Растерянность: {GetUnitName(attacker)} атакует {GetUnitName(target)}");
+                }
+            }
             int baseDamage = GetConfig(attacker).GetBaseAttackDamage(attacker, target);
             int damage = _damageCalculator.Calculate(baseDamage, target.Defense);
             target.TakeDamage(damage);
-            _log.Add($"{GetConfig(attacker).DisplayName} → {GetConfig(target).DisplayName}: {damage}");
+            AddLog($"{GetUnitName(attacker)} → {GetUnitName(target)}: {damage}");
+            if (_behaviours.TryGetValue(attacker, out var behaviour) && attacker.IsAlive)
+                behaviour.AfterAttack(this, attacker, target, Cycle);
+            attacker.CompleteTurn();
+        }
+
+        private void RegisterUnit(BattleUnit unit, UnitConfigSO config, bool summoned)
+        {
+            _unitConfigs.Add(unit, config);
+            _configCounts.TryGetValue(config, out int count);
+            _configCounts[config] = count + 1;
+            _unitNumbers.Add(unit, count + 1);
+            if (config.Behaviour != null)
+                _behaviours.Add(unit, config.Behaviour.CreateBehaviour(_random, summoned));
+        }
+
+        internal bool TrySummon(BattleUnit summoner, int maxEnemies)
+        {
+            if (Model.IsFinished || !summoner.IsAlive || summoner.Team != BattleTeam.Enemies ||
+                Model.Units.Count(unit => unit.Team == BattleTeam.Enemies && unit.IsAlive) >= maxEnemies)
+                return false;
+
+            var config = GetConfig(summoner);
+            var summoned = config.CreateUnit();
+            summoned.TakeDamage(summoned.MaxHealth - summoner.CurrentHealth);
+            RegisterUnit(summoned, config, true);
+            Model.AddUnit(summoned);
+            _queue.AddUnit(summoned);
+            AddLog($"{GetUnitName(summoner)} призывает {GetUnitName(summoned)} · HP {summoned.CurrentHealth}");
+            return true;
+        }
+
+        internal void AddLog(string message)
+        {
+            _log.Add(message);
             if (_log.Count > 4)
                 _log.RemoveAt(0);
         }

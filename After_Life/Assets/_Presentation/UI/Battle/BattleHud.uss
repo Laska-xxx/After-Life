@@ -92,7 +92,8 @@
     white-space: normal;
 }
 #enemy-targets Button {
-    height: 48px;
+    min-height: 60px;
+    height: auto;
     margin-top: 12px;
     font-size: 20px;
 }

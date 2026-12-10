@@ -6,7 +6,7 @@ namespace Battle
 {
     public class BattleModel
     {
-        private readonly BattleUnit[] _units;
+        private readonly List<BattleUnit> _units;
 
         public IReadOnlyList<BattleUnit> Units { get; }
         public bool HeroesDefeated =>
@@ -21,15 +21,24 @@ namespace Battle
             if (units == null)
                 throw new ArgumentNullException(nameof(units));
 
-            _units = units.ToArray();
+            _units = units.ToList();
 
             if (_units.Any(unit => unit == null))
                 throw new ArgumentException("Участник боя не может быть null.", nameof(units));
 
-            if (_units.Distinct().Count() != _units.Length)
+            if (_units.Distinct().Count() != _units.Count)
                 throw new ArgumentException("Участник добавлен в бой повторно.", nameof(units));
 
-            Units = Array.AsReadOnly(_units);
+            Units = _units.AsReadOnly();
+        }
+
+        public void AddUnit(BattleUnit unit)
+        {
+            if (unit == null)
+                throw new ArgumentNullException(nameof(unit));
+            if (_units.Contains(unit))
+                throw new ArgumentException("Участник уже находится в бою.", nameof(unit));
+            _units.Add(unit);
         }
     }
 }

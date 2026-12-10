@@ -22,6 +22,7 @@ namespace UI
         private readonly Dictionary<BattleUnit, VisualElement> _cards = new Dictionary<BattleUnit, VisualElement>();
         private readonly Dictionary<BattleUnit, Button> _targets = new Dictionary<BattleUnit, Button>();
         private BattleModel _displayedModel;
+        private int _displayedCount;
         private Button _attack;
         private Button _cancel;
         private Button _continue;
@@ -101,6 +102,10 @@ namespace UI
                     var portrait = card.Q<Image>("hero-icone");
                     portrait.style.backgroundImage = StyleKeyword.None;
                     portrait.sprite = config.Portrait;
+                    var status = new Label { name = "hero-status" };
+                    status.style.fontSize = 16;
+                    status.style.color = new Color(0.95f, 0.78f, 0.4f);
+                    card.Q("hero-stats").Add(status);
                     team.Add(card);
                     _cards.Add(unit, card);
                 }
@@ -113,11 +118,12 @@ namespace UI
                 }
             }
             _displayedModel = _controller.Model;
+            _displayedCount = _controller.Model.Units.Count;
         }
 
         private void Render()
         {
-            if (_displayedModel != _controller.Model)
+            if (_displayedModel != _controller.Model || _displayedCount != _controller.Model.Units.Count)
                 BuildParticipants();
 
             foreach (var pair in _cards)
@@ -131,12 +137,17 @@ namespace UI
                 card.style.borderLeftColor = borderColor;
                 card.EnableInClassList("defeated-hero", !unit.IsAlive);
                 SetHealth(pair.Value.Q<ProgressBar>("health-bar"), unit);
+                var status = pair.Value.Q<Label>("hero-status");
+                status.text = unit.HasConfusion ? $"Растерянность · {unit.ConfusionCycles} цикл." : string.Empty;
+                status.style.display = unit.HasConfusion ? DisplayStyle.Flex : DisplayStyle.None;
+                status.tooltip = $"Шанс {Mathf.RoundToInt(unit.WrongTargetChance * 100f)}% атаковать другую живую цель, включая себя и союзников.";
             }
 
             var boss = _controller.Model.Units.FirstOrDefault(unit => unit.Team == BattleTeam.Enemies &&
                 _controller.GetConfig(unit) == _encounter.Boss);
             _root.Q("boss-info").style.display = boss != null ? DisplayStyle.Flex : DisplayStyle.None;
             _root.Q("enemy-title").style.display = boss == null ? DisplayStyle.Flex : DisplayStyle.None;
+            _root.Q<Label>("enemy-title").text = string.IsNullOrWhiteSpace(_encounter.DisplayName) ? "Противники" : _encounter.DisplayName;
             if (boss != null)
             {
                 _root.Q<Label>("boss-name").text = _controller.GetConfig(boss).DisplayName;
@@ -144,7 +155,10 @@ namespace UI
             }
             foreach (var pair in _targets)
             {
-                pair.Value.text = $"{_controller.GetConfig(pair.Key).DisplayName} · {pair.Key.CurrentHealth}/{pair.Key.MaxHealth}";
+                var intent = _controller.GetIntent(pair.Key, _controller.Cycle);
+                pair.Value.text = $"{_controller.GetUnitName(pair.Key)} · {pair.Key.CurrentHealth}/{pair.Key.MaxHealth}" +
+                    (string.IsNullOrEmpty(intent) ? string.Empty : "\n" + intent);
+                pair.Value.style.display = pair.Key.IsAlive ? DisplayStyle.Flex : DisplayStyle.None;
                 pair.Value.SetEnabled(_controller.Phase == BattlePhase.ChoosingTarget && pair.Key.IsAlive);
             }
 
@@ -152,9 +166,9 @@ namespace UI
             queue.Clear();
             if (_controller.CurrentUnit != null)
             {
-                AddTurn(queue, _controller.CurrentUnit, true);
-                foreach (var unit in _controller.GetUpcoming(3))
-                    AddTurn(queue, unit, false);
+                AddTurn(queue, _controller.CurrentUnit, _controller.Cycle, true);
+                foreach (var turn in _controller.GetUpcomingTurns(3))
+                    AddTurn(queue, turn.Unit, turn.Cycle, false);
             }
 
             bool finished = _controller.Phase == BattlePhase.Finished;
@@ -164,16 +178,18 @@ namespace UI
             _continue.text = _controller.Model.EnemiesDefeated ? "Продолжить" : "В начало локации";
             string prompt = finished
                 ? (_controller.Model.EnemiesDefeated ? "Победа!" : "Поражение")
-                : $"Ход: {_controller.GetConfig(_controller.CurrentUnit).DisplayName} · Цикл {_controller.Cycle}";
+                : $"Ход: {_controller.GetUnitName(_controller.CurrentUnit)} · Цикл {_controller.Cycle}";
             if (_controller.Phase == BattlePhase.ChoosingTarget)
                 prompt += " · Выберите противника справа";
             _root.Q<Label>("battle-prompt").text = prompt;
             _root.Q<Label>("battle-log").text = string.Join("\n", _controller.Log);
         }
 
-        private void AddTurn(VisualElement queue, BattleUnit unit, bool current)
+        private void AddTurn(VisualElement queue, BattleUnit unit, int cycle, bool current)
         {
-            var label = new Label(_controller.GetConfig(unit).DisplayName);
+            var intent = _controller.GetIntent(unit, cycle);
+            var label = new Label($"{_controller.GetUnitName(unit)}\nЦикл {cycle}" +
+                (string.IsNullOrEmpty(intent) ? string.Empty : "\n" + intent));
             label.AddToClassList("turn-entry");
             label.EnableInClassList("current-turn", current);
             queue.Add(label);

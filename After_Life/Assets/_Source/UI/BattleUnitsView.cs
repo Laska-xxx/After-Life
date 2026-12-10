@@ -57,47 +57,49 @@ namespace UI
         private void Render()
         {
             if (_displayedModel != _controller.Model)
-                BuildParticipants();
+            {
+                foreach (var visual in _visuals.Values)
+                {
+                    visual.SetActive(false);
+                    Destroy(visual);
+                }
+                _visuals.Clear();
+                _displayedModel = _controller.Model;
+            }
 
-            foreach (var pair in _visuals)
-                pair.Value.SetActive(pair.Key.IsAlive);
+            foreach (var unit in _visuals.Keys.Where(unit => !unit.IsAlive).ToArray())
+            {
+                _visuals[unit].SetActive(false);
+                Destroy(_visuals[unit]);
+                _visuals.Remove(unit);
+            }
+            BuildParticipants();
         }
 
         private void BuildParticipants()
         {
             ValidateSlots(BattleTeam.Heroes, heroSlots);
             ValidateSlots(BattleTeam.Enemies, enemySlots);
-            foreach (var unit in _controller.Model.Units)
+            foreach (var unit in _controller.Model.Units.Where(unit => unit.IsAlive && !_visuals.ContainsKey(unit)))
             {
                 if (_controller.GetConfig(unit).VisualPrefab == null)
                     throw new InvalidOperationException($"Не назначена модель для {_controller.GetConfig(unit).DisplayName}.");
-            }
-
-            foreach (var visual in _visuals.Values)
-            {
-                visual.SetActive(false);
-                Destroy(visual);
-            }
-            _visuals.Clear();
-
-            int heroIndex = 0;
-            int enemyIndex = 0;
-            foreach (var unit in _controller.Model.Units)
-            {
                 var config = _controller.GetConfig(unit);
-                var slot = unit.Team == BattleTeam.Heroes ? heroSlots[heroIndex++] : enemySlots[enemyIndex++];
+                var slots = unit.Team == BattleTeam.Heroes ? heroSlots : enemySlots;
+                var slot = slots.First(candidate => !_visuals.Values.Any(visual => visual.transform.parent == candidate));
                 var visual = Instantiate(config.VisualPrefab, slot, false);
                 visual.transform.localPosition = Vector3.zero;
                 visual.transform.localRotation = Quaternion.identity;
-                visual.name = config.DisplayName;
+                visual.name = _controller.GetUnitName(unit);
                 _visuals.Add(unit, visual);
             }
-            _displayedModel = _controller.Model;
+            foreach (var pair in _visuals)
+                pair.Value.name = _controller.GetUnitName(pair.Key);
         }
 
         private void ValidateSlots(BattleTeam team, Transform[] slots)
         {
-            int count = _controller.Model.Units.Count(unit => unit.Team == team);
+            int count = _controller.Model.Units.Count(unit => unit.Team == team && unit.IsAlive);
             if (slots == null || slots.Length < count || slots.Take(count).Any(slot => slot == null))
                 throw new InvalidOperationException($"Не хватает точек размещения для команды {team}.");
         }

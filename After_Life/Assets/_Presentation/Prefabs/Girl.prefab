@@ -271,6 +271,7 @@ GameObject:
   - component: {fileID: 1448679020229570028}
   - component: {fileID: 4229545919350946152}
   - component: {fileID: 7649644422518297832}
+  - component: {fileID: 466341530976363280}
   m_Layer: 0
   m_Name: Girl
   m_TagString: Untagged
@@ -397,3 +398,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: AfterLife.Party::Party.PartyFollower
   member: {fileID: 11400000, guid: 366f7effb11a4b8e8e9e509b88bd5521, type: 2}
   graphics: {fileID: 8502201070909011214}
+--- !u!114 &466341530976363280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8264154872040733665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
