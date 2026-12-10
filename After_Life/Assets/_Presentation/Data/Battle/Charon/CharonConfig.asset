@@ -16,10 +16,12 @@ MonoBehaviour:
   <Portrait>k__BackingField: {fileID: 0}
   <VisualPrefab>k__BackingField: {fileID: 4294971000835830537, guid: 6494a8131f9e16742b8330a4a52cb6bc, type: 3}
   <Team>k__BackingField: 1
+  <IsStructure>k__BackingField: 0
   <MaxHealth>k__BackingField: 4000
   <Defense>k__BackingField: 20
   <Speed>k__BackingField: 100
   <Attack>k__BackingField: 150
   <BasicAttack>k__BackingField: {fileID: 11400000, guid: 97885b11c7ee4bf3bb5482914ec39089, type: 2}
-  <Skills>k__BackingField: []
-  <Behaviour>k__BackingField: {fileID: 0}
+  <Skills>k__BackingField:
+  - {fileID: 11400000, guid: dfeac0acf42016049a61b9ef31acc08a, type: 2}
+  <Behaviour>k__BackingField: {fileID: 11400000, guid: 9d2f66f852170544caef3da9a5a0ecce, type: 2}

@@ -13,6 +13,9 @@ namespace Battle
             _nextSummonCycle = settings.SummonInterval;
         }
 
+        public override void Initialize(BattleController battle, BattleUnit unit) =>
+            _nextSummonCycle = unit.ActiveFromCycle + _settings.SummonInterval - 1;
+
         public override AbilityConfigSO ChooseAbility(BattleController battle, BattleUnit unit, int cycle) =>
             battle.GetConfig(unit).BasicAttack;
 

@@ -11,6 +11,7 @@ namespace Battle.Data
         [field: SerializeField] public Sprite Portrait { get; private set; }
         [field: SerializeField] public GameObject VisualPrefab { get; private set; }
         [field: SerializeField] public BattleTeam Team { get; private set; }
+        [field: SerializeField] public bool IsStructure { get; private set; }
         [field: SerializeField, Min(1)] public int MaxHealth { get; private set; } = 1;
         [field: SerializeField, Min(0)] public int Defense { get; private set; }
         [field: SerializeField, Min(0)] public int Speed { get; private set; }
@@ -19,12 +20,13 @@ namespace Battle.Data
         [field: SerializeField] public List<AbilityConfigSO> Skills { get; private set; } = new List<AbilityConfigSO>();
         [field: SerializeField] public EnemyBehaviourSO Behaviour { get; private set; }
 
-        public bool IsConfigured => BasicAttack != null && BasicAttack.IsConfigured && Skills != null &&
-            Skills.All(skill => skill != null && skill.IsConfigured && skill != BasicAttack) && Skills.Distinct().Count() == Skills.Count;
+        public bool IsConfigured => (IsStructure || BasicAttack != null && BasicAttack.IsConfigured) && Skills != null &&
+            Skills.All(skill => skill != null && skill.IsConfigured && skill != BasicAttack) && Skills.Distinct().Count() == Skills.Count &&
+            (Behaviour == null || Behaviour.IsConfigured);
 
         public BattleUnit CreateUnit(bool summoned = false)
         {
-            return new BattleUnit(Team, MaxHealth, Defense, Speed, Attack, summoned);
+            return new BattleUnit(Team, MaxHealth, Defense, Speed, Attack, summoned, IsStructure);
         }
     }
 }

@@ -10,7 +10,7 @@ namespace Battle.Data
         [field: SerializeField, Min(0), Tooltip("0 — снять все дебаффы.")]
         public int Count { get; private set; }
         public override bool IsConfigured => base.IsConfigured && Count >= 0;
-        public override bool CanApply(AbilityContext context, BattleUnit target) => target.IsAlive &&
+        public override bool CanApply(AbilityContext context, BattleUnit target) => base.CanApply(context, target) &&
             (target.CanCleanseConfusion || target.CanCleanseDefenseReduction || target.CanCleanseBleeding);
 
         public override void Apply(AbilityContext context, BattleUnit target)

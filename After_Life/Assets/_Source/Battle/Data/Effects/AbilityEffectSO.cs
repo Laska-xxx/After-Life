@@ -8,7 +8,7 @@ namespace Battle.Data
         [field: SerializeField] public EffectTarget Target { get; private set; }
 
         public virtual bool IsConfigured => Chance >= 0f && Chance <= 1f;
-        public virtual bool CanApply(AbilityContext context, BattleUnit target) => target.IsAlive;
+        public virtual bool CanApply(AbilityContext context, BattleUnit target) => target.IsTargetable && !target.IsStructure;
         public abstract void Apply(AbilityContext context, BattleUnit target);
     }
 }

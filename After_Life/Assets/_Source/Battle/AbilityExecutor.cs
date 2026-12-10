@@ -25,7 +25,7 @@ namespace Battle
 
         public IReadOnlyList<BattleUnit> GetValidTargets(BattleModel model, BattleUnit user, AbilityConfigSO ability)
         {
-            return model.Units.Where(unit => unit.IsAlive && (ability.Target switch
+            return model.Units.Where(unit => unit.IsTargetable && (ability.Target switch
             {
                 AbilityTarget.Self => unit == user,
                 AbilityTarget.SingleAlly or AbilityTarget.AllAllies or AbilityTarget.MultipleAllies => unit.Team == user.Team,
@@ -35,7 +35,7 @@ namespace Battle
 
         public bool CanUse(BattleController battle, AbilityState state)
         {
-            if (!state.Owner.IsAlive || !state.Config.IsConfigured || !state.IsReady(battle.Cycle) ||
+            if (!state.Owner.CanAct || !state.Config.IsConfigured || !state.IsReady(battle.Cycle) ||
                 battle.GetAbilities(state.Owner).Any(other => other.IsPreparing))
                 return false;
             var targets = GetValidTargets(battle.Model, state.Owner, state.Config);
@@ -69,7 +69,7 @@ namespace Battle
                 battle.AddLog($"{battle.GetUnitName(state.Owner)}: {PreparationText(state.Config)}");
                 return AbilityExecutionResult.Preparing;
             }
-            var selected = state.PreparedTargets.Where(unit => unit.IsAlive).ToArray();
+            var selected = state.PreparedTargets.Where(unit => unit.IsTargetable).ToArray();
             state.ClearPreparation();
             var targets = ResolveTargets(battle.Model, state, selected);
             if (targets.Count == 0 || !HasApplicableEffect(battle, state, targets))
@@ -108,7 +108,7 @@ namespace Battle
             if (state.Config.Target == AbilityTarget.SingleEnemy && state.Config.Effects.Any(effect => effect is DamageEffectSO) &&
                 state.Owner.HasConfusion && _random.NextDouble() < state.Owner.WrongTargetChance)
             {
-                var alternatives = battle.Model.Units.Where(unit => unit.IsAlive && unit != targets[0]).ToArray();
+                var alternatives = battle.Model.Units.Where(unit => unit.IsTargetable && !unit.IsStructure && unit != targets[0]).ToArray();
                 if (alternatives.Length > 0)
                 {
                     targets = new[] { alternatives[_random.Next(alternatives.Length)] };

@@ -34,6 +34,13 @@ namespace Battle
         public bool CanCleanseBleeding => _bleeding.Any(stack => stack.CanCleanse);
         public bool IsAlive => CurrentHealth > 0;
         public bool IsSummoned { get; }
+        public bool IsStructure { get; }
+        public bool IsCaptured { get; internal set; }
+        public bool IsOnBoat { get; internal set; }
+        public bool IsTargetable => IsAlive && !IsCaptured;
+        public bool CanAct => IsTargetable && !IsOnBoat && !IsStructure;
+        public int ActiveFromCycle { get; internal set; } = 1;
+        public int DamageTakenPercent { get; internal set; } = 100;
         public float WrongTargetChance { get; private set; }
         public int ConfusionCycles => _confusionCycles + (_confusionActiveThisTurn ? 1 : 0);
         public bool HasConfusion => ConfusionCycles > 0;
@@ -41,7 +48,7 @@ namespace Battle
         public int DefenseReductionCycles => _defenseReductionCycles + (_defenseReductionActive ? 1 : 0);
         public bool HasDefenseReduction => DefenseReductionCycles > 0;
 
-        public BattleUnit(BattleTeam team, int maxHealth, int defense, int speed, int attack = 0, bool summoned = false)
+        public BattleUnit(BattleTeam team, int maxHealth, int defense, int speed, int attack = 0, bool summoned = false, bool structure = false)
         {
             if (!Enum.IsDefined(typeof(BattleTeam), team))
                 throw new ArgumentOutOfRangeException(nameof(team));
@@ -65,6 +72,7 @@ namespace Battle
             Speed = speed;
             BaseAttack = attack;
             IsSummoned = summoned;
+            IsStructure = structure;
         }
 
         public void TakeDamage(int damage)

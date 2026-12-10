@@ -20,6 +20,7 @@ namespace Battle
         private readonly List<string> _log = new List<string>();
         private TurnQueue _queue;
         private bool _busy;
+        private bool _updatingStates;
 
         public event Action Changed;
         public BattleModel Model { get; private set; }
@@ -27,6 +28,7 @@ namespace Battle
         public AbilityState SelectedAbility { get; private set; }
         public BattlePhase Phase { get; private set; }
         public int Cycle => _queue?.Cycle ?? 0;
+        public bool CurrentTurnIsExtra => _queue != null && _queue.CurrentIsExtra;
         public IReadOnlyList<string> Log => _log.AsReadOnly();
         public IReadOnlyList<BattleUnit> SelectedTargets => _selectedTargets.AsReadOnly();
         public bool CanConfirmTargets => Phase == BattlePhase.ChoosingTarget && SelectedAbility != null &&
@@ -70,9 +72,21 @@ namespace Battle
 
         public string GetIntent(BattleUnit unit, int cycle)
         {
+            var mechanic = GetMechanicStatus(unit);
+            if (!string.IsNullOrEmpty(mechanic)) return mechanic;
             var preparing = _abilities[unit].FirstOrDefault(state => state.IsPreparing);
             if (preparing != null) return _executor.GetPreparationIntent(preparing);
             return _behaviours.TryGetValue(unit, out var behaviour) ? behaviour.GetIntent(this, unit, cycle) : string.Empty;
+        }
+
+        public string GetMechanicStatus(BattleUnit unit)
+        {
+            foreach (var behaviour in _behaviours.Values)
+            {
+                var text = behaviour.GetTargetInfo(unit);
+                if (!string.IsNullOrEmpty(text)) return text;
+            }
+            return unit.IsOnBoat ? "На лодке — пока не ходит" : string.Empty;
         }
 
         public IReadOnlyList<BattleUnit> GetUpcoming(int count) => _queue.GetUpcoming(count);
@@ -182,11 +196,22 @@ namespace Battle
             while (!Model.IsFinished && _queue.TryGetNext(out var unit))
             {
                 CurrentUnit = unit;
-                unit.BeginTurn();
-                ApplyBleeding(unit);
+                if (!_queue.CurrentIsExtra)
+                {
+                    unit.BeginTurn();
+                    ApplyBleeding(unit);
+                }
                 if (!unit.IsAlive)
                 {
                     unit.CompleteTurn();
+                    continue;
+                }
+                UpdateStates();
+                if (Model.IsFinished) break;
+                if (_behaviours.TryGetValue(unit, out var turnBehaviour) && turnBehaviour.BeforeTurn(this, unit))
+                {
+                    UpdateStates();
+                    CompleteTurn(unit);
                     continue;
                 }
                 var preparing = _abilities[unit].FirstOrDefault(state => state.IsPreparing);
@@ -236,10 +261,54 @@ namespace Battle
         private void ApplyBleeding(BattleUnit unit)
         {
             if (!unit.HasBleeding) return;
-            int damage = _damageCalculator.Calculate(unit.TickBleeding(), unit.Defense);
-            unit.TakeDamage(damage);
+            int damage = DealDamage(unit, unit.TickBleeding());
             AddLog($"{GetUnitName(unit)}: кровотечение — {damage} урона");
         }
+
+        public int DealDamage(BattleUnit target, int baseDamage)
+        {
+            if (!target.IsTargetable) return 0;
+            int damage = _damageCalculator.Calculate(baseDamage, target.Defense, target.DamageTakenPercent);
+            target.TakeDamage(damage);
+            UpdateStates();
+            return damage;
+        }
+
+        private void UpdateStates()
+        {
+            if (_updatingStates) return;
+            _updatingStates = true;
+            try
+            {
+                foreach (var pair in _behaviours.ToArray()) pair.Value.UpdateState(this, pair.Key);
+            }
+            finally { _updatingStates = false; }
+        }
+
+        internal int GetBasicDamage(BattleUnit user, BattleUnit target) =>
+            GetConfig(user).BasicAttack.Effects.OfType<DamageEffectSO>().Sum(effect => effect.Formula.Calculate(user, target)) * GetConfig(user).BasicAttack.HitCount;
+
+        internal BattleUnit AddUnit(UnitConfigSO config, bool onBoat = false, int? health = null)
+        {
+            var unit = new BattleUnit(config.Team, health ?? config.MaxHealth, config.Defense, config.Speed, config.Attack, false, config.IsStructure)
+            { IsOnBoat = onBoat, ActiveFromCycle = Cycle + 1 };
+            Model.AddUnit(unit);
+            RegisterUnit(unit, config);
+            if (!onBoat && !unit.IsStructure) _queue.AddUnit(unit);
+            return unit;
+        }
+
+        internal void LandUnit(BattleUnit unit)
+        {
+            if (!unit.IsAlive || !unit.IsOnBoat) return;
+            unit.IsOnBoat = false;
+            unit.ActiveFromCycle = Cycle + 1;
+            if (_behaviours.TryGetValue(unit, out var behaviour)) behaviour.Initialize(this, unit);
+            _queue.AddUnit(unit);
+        }
+
+        internal void GiveExtraTurn(BattleUnit unit) => _queue.AddExtraTurn(unit);
+        internal int Roll(int maximum) => _random.Next(maximum);
 
         internal bool TryUseAbility(BattleUnit unit, AbilityConfigSO ability, IReadOnlyList<BattleUnit> targets = null)
         {
@@ -253,19 +322,20 @@ namespace Battle
             _configCounts.TryGetValue(config, out int count);
             _configCounts[config] = count + 1;
             _unitNumbers.Add(unit, count + 1);
-            _abilities.Add(unit, new[] { config.BasicAttack }.Concat(config.Skills)
+            _abilities.Add(unit, new[] { config.BasicAttack }.Concat(config.Skills).Where(ability => ability != null)
                 .Select(ability => new AbilityState(unit, ability)).ToList());
             if (config.Behaviour != null)
                 _behaviours.Add(unit, config.Behaviour.CreateBehaviour());
             else if (unit.Team == BattleTeam.Enemies)
                 _behaviours.Add(unit, new EnemyBehaviour());
+            if (!unit.IsOnBoat && _behaviours.TryGetValue(unit, out var behaviour)) behaviour.Initialize(this, unit);
         }
 
         internal bool CanSummon(BattleUnit summoner, UnitConfigSO config, int maxTeamSize)
         {
             config = config != null ? config : GetConfig(summoner);
             return !Model.IsFinished && summoner.IsAlive && config.IsConfigured && config.Team == summoner.Team &&
-                Model.Units.Count(unit => unit.Team == summoner.Team && unit.IsAlive) < maxTeamSize;
+                Model.Units.Count(unit => unit.Team == summoner.Team && unit.IsAlive && !unit.IsStructure && !unit.IsOnBoat) < maxTeamSize;
         }
 
         internal bool TrySummon(BattleUnit summoner, UnitConfigSO config, int maxTeamSize, bool inheritCurrentHealth)
@@ -273,6 +343,7 @@ namespace Battle
             if (!CanSummon(summoner, config, maxTeamSize)) return false;
             config = config != null ? config : GetConfig(summoner);
             var summoned = config.CreateUnit(true);
+            summoned.ActiveFromCycle = Cycle + 1;
             if (inheritCurrentHealth)
                 summoned.TakeDamage(summoned.MaxHealth - Math.Min(summoned.MaxHealth, summoner.CurrentHealth));
             RegisterUnit(summoned, config);

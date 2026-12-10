@@ -4,11 +4,13 @@ namespace Battle
     {
         public BattleUnit Unit { get; }
         public int Cycle { get; }
+        public bool IsExtra { get; }
 
-        public BattleTurn(BattleUnit unit, int cycle)
+        public BattleTurn(BattleUnit unit, int cycle, bool extra = false)
         {
             Unit = unit;
             Cycle = cycle;
+            IsExtra = extra;
         }
     }
 }

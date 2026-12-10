@@ -8,9 +8,11 @@ namespace Battle
     {
         private List<BattleUnit> _units;
         private readonly List<BattleUnit> _pendingUnits = new List<BattleUnit>();
+        private readonly Queue<BattleUnit> _extraTurns = new Queue<BattleUnit>();
         private int _nextIndex;
 
         public int Cycle { get; private set; } = 1;
+        public bool CurrentIsExtra { get; private set; }
 
         public TurnQueue(IEnumerable<BattleUnit> units)
         {
@@ -41,7 +43,16 @@ namespace Battle
         public bool TryGetNext(out BattleUnit unit)
         {
             unit = null;
-            if (!_units.Concat(_pendingUnits).Any(participant => participant.IsAlive))
+            CurrentIsExtra = false;
+            while (_extraTurns.Count > 0)
+            {
+                var extra = _extraTurns.Dequeue();
+                if (!extra.CanAct) continue;
+                unit = extra;
+                CurrentIsExtra = true;
+                return true;
+            }
+            if (!_units.Concat(_pendingUnits).Any(participant => participant.CanAct))
                 return false;
 
             while (true)
@@ -57,12 +68,19 @@ namespace Battle
 
                 var candidate = _units[_nextIndex++];
 
-                if (candidate.IsAlive)
+                if (candidate.CanAct)
                 {
                     unit = candidate;
                     return true;
                 }
             }
+        }
+
+        public void AddExtraTurn(BattleUnit unit)
+        {
+            if (unit == null || !_units.Contains(unit) && !_pendingUnits.Contains(unit))
+                throw new ArgumentException("Участник отсутствует в очереди.", nameof(unit));
+            if (unit.CanAct) _extraTurns.Enqueue(unit);
         }
 
         public IReadOnlyList<BattleUnit> GetUpcoming(int count)
@@ -76,7 +94,9 @@ namespace Battle
                 throw new ArgumentOutOfRangeException(nameof(count));
 
             var upcoming = new List<BattleTurn>();
-            if (!_units.Concat(_pendingUnits).Any(unit => unit.IsAlive))
+            foreach (var extra in _extraTurns.Where(unit => unit.CanAct).Take(count))
+                upcoming.Add(new BattleTurn(extra, Cycle, true));
+            if (!_units.Concat(_pendingUnits).Any(unit => unit.CanAct))
                 return upcoming;
 
             int index = _nextIndex;
@@ -94,7 +114,7 @@ namespace Battle
                 }
 
                 var unit = units[index++];
-                if (unit.IsAlive)
+                if (unit.CanAct)
                     upcoming.Add(new BattleTurn(unit, cycle));
             }
 

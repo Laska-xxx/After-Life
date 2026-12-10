@@ -18,7 +18,7 @@
                     <ui:ProgressBar name="boss-health-bar" low-value="0" high-value="100" value="100" title="HP - / -"/>
                     <ui:Label name="boss-intent" text=""/>
                 </ui:VisualElement>
-                <ui:VisualElement name="enemy-targets" />
+                <ui:ScrollView name="enemy-targets" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="battle-footer">

@@ -10,7 +10,7 @@ namespace Battle
 
         public IReadOnlyList<BattleUnit> Units { get; }
         public bool HeroesDefeated =>
-            !_units.Any(unit => unit.Team == BattleTeam.Heroes && unit.IsAlive);
+            !_units.Any(unit => unit.Team == BattleTeam.Heroes && unit.IsAlive && !unit.IsCaptured);
 
         public bool EnemiesDefeated =>
             !_units.Any(unit => unit.Team == BattleTeam.Enemies && unit.IsAlive);

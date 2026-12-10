@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ea8b45c45177ea4090e40bdf041586d, type: 3}
+  m_Name: CharonBehaviour
+  m_EditorClassIdentifier: AfterLife.Battle::Battle.Data.CharonBehaviourSO
+  <FirstMarkTurn>k__BackingField: 2
+  <CaptureDelay>k__BackingField: 2
+  <PriorityHero>k__BackingField: {fileID: 11400000, guid: 25337f22c19b4644bd91140eed39f2b9, type: 2}
+  <PriorityHeroChance>k__BackingField: 75
+  <DomeBasicHits>k__BackingField: 3
+  <ReleaseHealthPercent>k__BackingField: 20
+  <ClosedDamagePercent>k__BackingField: 10
+  <SoulWindowDamagePercent>k__BackingField: 130
+  <SoulWindowCycles>k__BackingField: 2
+  <BoatWindowDamagePercent>k__BackingField: 100
+  <BoatWindowCycles>k__BackingField: 1
+  <BoatSkipAttacks>k__BackingField: 1
+  <AfterWindowDelay>k__BackingField: 1
+  <MarkedDeathDelay>k__BackingField: 2
+  <BoatTravelTurns>k__BackingField: 3
+  <Boat>k__BackingField: {fileID: 11400000, guid: 3b076c7dbba6634438dd9bf8de8c3b01, type: 2}
+  <Dome>k__BackingField: {fileID: 11400000, guid: ce273e31a2787d3419de2eb94ec3a6b3, type: 2}
+  <Passengers>k__BackingField:
+  - {fileID: 11400000, guid: 8f047fec234d6a340a8007278607af70, type: 2}
+  - {fileID: 11400000, guid: 8f047fec234d6a340a8007278607af70, type: 2}
+  - {fileID: 11400000, guid: 5e91a3637d5796242bfc264df48f9d87, type: 2}
+  <PaddleAttack>k__BackingField: {fileID: 11400000, guid: dfeac0acf42016049a61b9ef31acc08a, type: 2}

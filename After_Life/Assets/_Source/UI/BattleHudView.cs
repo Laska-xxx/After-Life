@@ -167,6 +167,7 @@ namespace UI
                 card.style.borderBottomColor = borderColor;
                 card.style.borderLeftColor = borderColor;
                 card.EnableInClassList("defeated-hero", !unit.IsAlive);
+                card.EnableInClassList("captured-hero", unit.IsCaptured);
                 SetHealth(pair.Value.Q<ProgressBar>("health-bar"), unit);
                 var status = pair.Value.Q<Label>("hero-status");
                 var statuses = GetStatuses(unit);
@@ -184,12 +185,13 @@ namespace UI
             {
                 _root.Q<Label>("boss-name").text = _controller.GetConfig(boss).DisplayName;
                 SetHealth(_root.Q<ProgressBar>("boss-health-bar"), boss);
+                _root.Q<Label>("boss-intent").text = _controller.GetIntent(boss, _controller.Cycle);
             }
             foreach (var pair in _targets)
             {
                 var intent = _controller.GetIntent(pair.Key, _controller.Cycle);
                 pair.Value.text = $"{_controller.GetUnitName(pair.Key)} · {pair.Key.CurrentHealth}/{pair.Key.MaxHealth}" +
-                    (string.IsNullOrEmpty(intent) ? string.Empty : "\n" + intent);
+                    (pair.Key == boss || string.IsNullOrEmpty(intent) ? string.Empty : "\n" + intent);
                 var statuses = GetStatuses(pair.Key);
                 if (statuses.Count > 0) pair.Value.text += "\n" + string.Join("\n", statuses);
                 pair.Value.style.display = pair.Key.IsAlive ? DisplayStyle.Flex : DisplayStyle.None;
@@ -201,9 +203,9 @@ namespace UI
             queue.Clear();
             if (_controller.CurrentUnit != null)
             {
-                AddTurn(queue, _controller.CurrentUnit, _controller.Cycle, true);
+                AddTurn(queue, _controller.CurrentUnit, _controller.Cycle, true, _controller.CurrentTurnIsExtra);
                 foreach (var turn in _controller.GetUpcomingTurns(3))
-                    AddTurn(queue, turn.Unit, turn.Cycle, false);
+                    AddTurn(queue, turn.Unit, turn.Cycle, false, turn.IsExtra);
             }
 
             bool finished = _controller.Phase == BattlePhase.Finished;
@@ -219,6 +221,7 @@ namespace UI
             string prompt = finished
                 ? (_controller.Model.EnemiesDefeated ? "Победа!" : "Поражение")
                 : $"Ход: {_controller.GetUnitName(_controller.CurrentUnit)} · Цикл {_controller.Cycle}";
+            if (!finished && _controller.CurrentTurnIsExtra) prompt += " · Дополнительный ход";
             if (_controller.Phase == BattlePhase.ChoosingTarget)
             {
                 bool allies = _controller.SelectedAbility.Config.Target == AbilityTarget.SingleAlly ||
@@ -257,19 +260,22 @@ namespace UI
             }
         }
 
-        private void AddTurn(VisualElement queue, BattleUnit unit, int cycle, bool current)
+        private void AddTurn(VisualElement queue, BattleUnit unit, int cycle, bool current, bool extra)
         {
             var intent = _controller.GetIntent(unit, cycle);
-            var label = new Label($"{_controller.GetUnitName(unit)}\nЦикл {cycle}" +
+            var label = new Label($"{_controller.GetUnitName(unit)}\nЦикл {cycle}" + (extra ? " · доп. ход" : string.Empty) +
                 (string.IsNullOrEmpty(intent) ? string.Empty : "\n" + intent));
             label.AddToClassList("turn-entry");
             label.EnableInClassList("current-turn", current);
             queue.Add(label);
         }
 
-        private static List<string> GetStatuses(BattleUnit unit)
+        private List<string> GetStatuses(BattleUnit unit)
         {
             var statuses = new List<string>();
+            if (unit.IsCaptured) return new List<string> { "Под куполом · пропуск хода" };
+            string mechanic = _controller.GetMechanicStatus(unit);
+            if (!string.IsNullOrEmpty(mechanic) && !unit.IsStructure && !unit.IsOnBoat) statuses.Add(mechanic);
             if (unit.HasConfusion) statuses.Add($"Растерянность · {unit.ConfusionCycles} цикл.");
             if (unit.HasDefenseReduction) statuses.Add($"Защита -{unit.DefenseReductionPercent}% · {unit.DefenseReductionCycles} цикл.");
             if (unit.AttackBuffPercent > 0)
