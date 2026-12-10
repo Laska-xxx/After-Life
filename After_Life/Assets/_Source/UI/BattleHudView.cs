@@ -131,9 +131,8 @@ namespace UI
                     var portrait = card.Q<Image>("hero-icone");
                     portrait.style.backgroundImage = StyleKeyword.None;
                     portrait.sprite = config.Portrait;
+                    portrait.scaleMode = ScaleMode.ScaleAndCrop;
                     var status = new Label { name = "hero-status" };
-                    status.style.fontSize = 16;
-                    status.style.color = new Color(0.95f, 0.78f, 0.4f);
                     card.Q("hero-stats").Add(status);
                     card.Q("hero-card").RegisterCallback<ClickEvent>(_ => _controller.ChooseTarget(unit));
                     card.Q("hero-card").RegisterCallback<NavigationSubmitEvent>(evt =>
@@ -169,14 +168,11 @@ namespace UI
             {
                 var unit = pair.Key;
                 var card = pair.Value.Q("hero-card");
-                var borderColor = unit == _controller.CurrentUnit ? new Color(0.88f, 0.75f, 0.45f) : Color.black;
-                if (_controller.CanTarget(unit)) borderColor = new Color(.4f, .8f, .5f);
-                if (_controller.SelectedTargets.Contains(unit)) borderColor = new Color(.4f, .8f, 1f);
+                var frameColor = unit == _controller.CurrentUnit ? new Color(1f, 0.86f, 0.55f) : Color.white;
+                if (_controller.CanTarget(unit)) frameColor = new Color(.55f, 1f, .65f);
+                if (_controller.SelectedTargets.Contains(unit)) frameColor = new Color(.55f, .85f, 1f);
                 card.focusable = _controller.CanTarget(unit);
-                card.style.borderTopColor = borderColor;
-                card.style.borderRightColor = borderColor;
-                card.style.borderBottomColor = borderColor;
-                card.style.borderLeftColor = borderColor;
+                card.Q("hero-card-frame").style.unityBackgroundImageTintColor = frameColor;
                 card.EnableInClassList("defeated-hero", !unit.IsAlive);
                 card.EnableInClassList("captured-hero", unit.IsCaptured);
                 SetHealth(pair.Value.Q<ProgressBar>("health-bar"), unit);

@@ -1,10 +1,11 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/_Presentation/UI/Battle/HeroCard.uss?fileID=7433441132597879392&amp;guid=42e966c92c9907743936fb5f778f7282&amp;type=3#HeroCard"/>
-    <ui:VisualElement name="hero-card" style="flex-grow: 0; flex-direction: row; flex-basis: auto; background-color: rgb(106, 106, 106); flex-wrap: nowrap; justify-content: flex-start; align-items: flex-start; width: 400px; height: 160px; flex-shrink: 0; border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); border-top-left-radius: 2px; border-top-right-radius: 2px; border-bottom-right-radius: 2px; border-bottom-left-radius: 2px; margin-right: 30px;">
-        <ui:Image name="hero-icone" style="background-image: url(&quot;project://database/Assets/_Presentation/Art/Textures/Grass.png?fileID=2800000&amp;guid=038067725e947c44591c70dad2249a37&amp;type=3#Grass&quot;); width: 140px; height: 140px; align-self: auto; flex-basis: auto; flex-shrink: 0; margin-left: 5px; margin-bottom: 5px; margin-right: 5px; margin-top: 5px; background-size: 140px 140px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"/>
-        <ui:VisualElement name="hero-stats" style="flex-grow: 1; flex-basis: 0; margin-right: 8px; margin-top: 10px;">
-            <ui:Label name="hero-name" text="Герой" style="color: white; font-size: 22px; margin-bottom: 8px;"/>
-            <ui:ProgressBar value="100" title="HP - / -" name="health-bar" style="width: auto; -unity-background-image-tint-color: rgb(255, 255, 255); flex-grow: 0; flex-basis: auto; align-items: stretch; height: 40px; background-color: rgba(0, 0, 0, 0); margin-top: 0;"/>
+    <ui:VisualElement name="hero-card">
+        <ui:VisualElement name="hero-card-frame" picking-mode="Ignore"/>
+        <ui:Image name="hero-icone"/>
+        <ui:VisualElement name="hero-stats">
+            <ui:Label name="hero-name" text="Герой"/>
+            <ui:ProgressBar value="100" title="HP - / -" name="health-bar"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

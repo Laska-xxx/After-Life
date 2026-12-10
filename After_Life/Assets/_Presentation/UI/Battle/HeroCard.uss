@@ -1,4 +1,60 @@
-:root {
+#hero-card {
+    width: 400px;
+    height: 264px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: auto;
+    margin-right: 30px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+#hero-card-frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("project://database/Assets/_Presentation/Art/UI/Battle/ui_infocharacter_fight.png?fileID=21300000&guid=9be19635a13540baa9a6eb026cc80112&type=3#ui_infocharacter_fight");
+    background-size: 100% 100%;
+}
+#hero-icone {
+    position: absolute;
+    left: 24px;
+    top: 60px;
+    width: 122px;
+    height: 172px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+#hero-stats {
+    position: absolute;
+    left: 174px;
+    top: 127px;
+    right: 40px;
+    bottom: 32px;
+}
+#hero-name {
+    color: rgb(240, 237, 225);
+    font-size: 20px;
+    margin: 0 0 4px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#hero-status {
+    color: rgb(242, 211, 145);
+    font-size: 14px;
+    margin: 6px 0 0 0;
+    max-height: 44px;
+    white-space: normal;
+    overflow: hidden;
+}
+#health-bar {
+    height: 26px;
+    flex-shrink: 0;
+    margin: 0;
+    font-size: 16px;
+    color: rgb(255, 248, 236);
 }
 
 #health-bar .unity-progress-bar__progress {

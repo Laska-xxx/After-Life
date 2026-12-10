@@ -12,6 +12,7 @@
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="boss-panel" class="panel">
+                <ui:VisualElement name="enemy-panel-frame" picking-mode="Ignore"/>
                 <ui:Label name="enemy-title" text="Противники" class="section-title" style="display: none;"/>
                 <ui:VisualElement name="boss-info">
                     <ui:Label name="boss-name" text="Харон" class="section-title"/>

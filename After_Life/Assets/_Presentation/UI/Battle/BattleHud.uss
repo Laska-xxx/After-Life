@@ -35,7 +35,26 @@
     border-width: 2px;
     border-color: rgb(224, 192, 115);
 }
-#boss-panel { width: 480px; flex-shrink: 0; }
+#boss-panel {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 480px;
+    height: 532px;
+    flex-shrink: 0;
+    padding: 100px 50px 52px 50px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+#enemy-panel-frame {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-image: url("project://database/Assets/_Presentation/Art/UI/Battle/ui_infotable_fight.png?fileID=21300000&guid=088bb07f468c48288da6892ad15a5554&type=3#ui_infotable_fight");
+    background-size: 100% 100%;
+}
 #battle-header, #battle-footer, #action-panel { flex-shrink: 0; }
 #boss-health-bar { height: 32px; }
 #boss-health-bar .unity-progress-bar__container,
@@ -99,8 +118,16 @@
     min-height: 60px;
     height: auto;
     margin-top: 12px;
-    font-size: 20px;
+    font-size: 18px;
+    padding: 8px;
+    color: rgb(240, 237, 225);
+    background-color: rgb(38, 40, 43);
+    border-width: 1px;
+    border-color: rgb(135, 135, 137);
 }
+#enemy-targets Button:hover { background-color: rgb(65, 63, 54); }
+#enemy-targets Button:focus { border-color: rgb(224, 192, 115); }
+#enemy-targets Button:disabled { opacity: 0.65; }
 .defeated-hero {
     opacity: 0.4;
 }
@@ -110,7 +137,11 @@
     font-size: 18px;
     white-space: normal;
 }
-#enemy-targets { max-height: 400px; }
+#enemy-targets {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
 #skill-list {
     flex-direction: row;
     flex-wrap: wrap;
