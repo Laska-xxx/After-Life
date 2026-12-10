@@ -9,6 +9,7 @@ namespace Battle
         private readonly Random _random;
         private readonly bool _canSummon;
         private int _nextSummonCycle;
+        private bool _hasSummoned;
 
         public LostSoulBehaviour(LostSoulBehaviourSO settings, Random random, bool canSummon)
         {
@@ -22,6 +23,8 @@ namespace Battle
         {
             if (!_canSummon)
                 return "Призванная душа";
+            if (_hasSummoned)
+                return "Клон уже призван";
             return cycle >= _nextSummonCycle ? "Призыв" : $"Призыв: цикл {_nextSummonCycle}";
         }
 
@@ -33,10 +36,11 @@ namespace Battle
                 battle.AddLog($"{battle.GetUnitName(target)}: растерянность ({_settings.ConfusionDuration} цикл.)");
             }
 
-            if (!_canSummon || cycle < _nextSummonCycle)
+            if (!_canSummon || _hasSummoned || cycle < _nextSummonCycle)
                 return;
             _nextSummonCycle = cycle + _settings.SummonInterval;
-            battle.TrySummon(attacker, _settings.MaxEnemies);
+            if (battle.TrySummon(attacker, _settings.MaxEnemies))
+                _hasSummoned = true;
         }
     }
 }
