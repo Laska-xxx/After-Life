@@ -61,6 +61,7 @@ namespace Battle
         }
 
         public UnitConfigSO GetConfig(BattleUnit unit) => _unitConfigs[unit];
+        public EnemyBehaviour GetBehaviour(BattleUnit unit) => _behaviours.TryGetValue(unit, out var behaviour) ? behaviour : null;
         public IReadOnlyList<AbilityState> GetAbilities(BattleUnit unit) => _abilities[unit].AsReadOnly();
         public AbilityState GetAbility(BattleUnit unit, AbilityConfigSO ability) =>
             unit != null && ability != null && _abilities.TryGetValue(unit, out var abilities)

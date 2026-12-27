@@ -1,0 +1,253 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1982665584253759785
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1541162040483678272}
+  m_Layer: 0
+  m_Name: PassengerSlot2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1541162040483678272
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1982665584253759785}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0.43550116, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1554476591554965617}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5296861105182311131
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4490469383050710639}
+  m_Layer: 0
+  m_Name: PassengerSlot1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4490469383050710639
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5296861105182311131}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0.43550116, z: -1.35}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1554476591554965617}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6476379694398559272
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4914620296120940368}
+  m_Layer: 0
+  m_Name: PassengerSlot3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4914620296120940368
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6476379694398559272}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0.43550116, z: 1.35}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1554476591554965617}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8650354207764943552
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1554476591554965617}
+  - component: {fileID: 4793033836971911395}
+  m_Layer: 0
+  m_Name: CharonBoatVisual
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1554476591554965617
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8650354207764943552}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 560878706983596564}
+  - {fileID: 4490469383050710639}
+  - {fileID: 1541162040483678272}
+  - {fileID: 4914620296120940368}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4793033836971911395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8650354207764943552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37a883015df71f947bebd969f59d6ce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AfterLife.UI::UI.CharonBoatView
+  passengerSlots:
+  - {fileID: 4490469383050710639}
+  - {fileID: 1541162040483678272}
+  - {fileID: 4914620296120940368}
+--- !u!1001 &18609557050430975
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1554476591554965617}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.91082186
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.91082186
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.91082186
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -14.054433
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0730111
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 12.221763
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7918335002988649766, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4fdec57d62ab4d147b3552c8706211ec, type: 2}
+    - target: {fileID: -6093592463355912122, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef90afb00862e1244938009c358af2bc, type: 2}
+    - target: {fileID: -4683669308469848369, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef90afb00862e1244938009c358af2bc, type: 2}
+    - target: {fileID: -2090608591832345471, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4fdec57d62ab4d147b3552c8706211ec, type: 2}
+    - target: {fileID: -1461304994638716399, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4fdec57d62ab4d147b3552c8706211ec, type: 2}
+    - target: {fileID: -804731622281664130, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4fdec57d62ab4d147b3552c8706211ec, type: 2}
+    - target: {fileID: -678588488315902003, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4fdec57d62ab4d147b3552c8706211ec, type: 2}
+    - target: {fileID: 919132149155446097, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: m_Name
+      value: boat
+      objectReference: {fileID: 0}
+    - target: {fileID: 5670784105149147771, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4fdec57d62ab4d147b3552c8706211ec, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+--- !u!4 &560878706983596564 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bfc52914e6498234686f4673dc6e31c3, type: 3}
+  m_PrefabInstance: {fileID: 18609557050430975}
+  m_PrefabAsset: {fileID: 0}
