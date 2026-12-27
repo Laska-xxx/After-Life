@@ -3,7 +3,22 @@ guid: 787453ef32fb5de49b0bc4332b7e4a7f
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bucket
+    second: {fileID: 2100000, guid: d8abff85f9346c94dbfb64522c190ccd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: rope
+    second: {fileID: 2100000, guid: 66a27e71719baec4aa3349245503c7b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: well
+    second: {fileID: 2100000, guid: 761ecfc8b4251b54797b5e6b30873c43, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
