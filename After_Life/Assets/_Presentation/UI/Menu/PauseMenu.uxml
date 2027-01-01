@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Menu.uss" />
+    <ui:VisualElement name="pause-screen" class="menu-screen pause-screen">
+        <ui:VisualElement class="menu-panel pause-panel">
+            <ui:VisualElement class="menu-frame" picking-mode="Ignore" />
+            <ui:Label text="Пауза" class="menu-title" picking-mode="Ignore" />
+            <ui:VisualElement name="pause-actions" class="menu-buttons">
+                <ui:Button name="resume-button" text="Продолжить" class="menu-button" />
+                <ui:Button name="main-menu-button" text="В главное меню" class="menu-button" />
+                <ui:Button name="quit-button" text="Выход из игры" class="menu-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="menu-status" class="menu-status" picking-mode="Ignore" />
+        <ui:VisualElement name="confirmation-screen" class="confirmation-screen">
+            <ui:VisualElement class="confirmation-panel">
+                <ui:Label name="confirmation-message" class="confirmation-message" picking-mode="Ignore" />
+                <ui:VisualElement class="confirmation-buttons">
+                    <ui:Button name="cancel-button" text="Остаться" class="menu-button" />
+                    <ui:Button name="confirm-button" text="В главное меню" class="menu-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

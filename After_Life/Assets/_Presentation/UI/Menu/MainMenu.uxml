@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Menu.uss" />
+    <ui:VisualElement name="main-menu-screen" class="menu-screen">
+        <ui:VisualElement name="main-menu-panel" class="menu-panel">
+            <ui:VisualElement class="menu-frame" picking-mode="Ignore" />
+            <ui:Label text="AFTER LIFE" class="game-title" picking-mode="Ignore" />
+            <ui:Label text="Главное меню" class="menu-subtitle" picking-mode="Ignore" />
+            <ui:VisualElement class="menu-buttons">
+                <ui:Button name="start-button" text="Начать игру" class="menu-button" />
+                <ui:Button name="quit-button" text="Выход" class="menu-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="menu-status" class="menu-status" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

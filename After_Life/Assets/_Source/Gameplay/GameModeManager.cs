@@ -32,6 +32,7 @@ namespace Gameplay
 
         public GameMode Mode { get; private set; } = GameMode.Exploration;
         public bool IsTransitioning { get; private set; }
+        public bool IsPaused => _inputReader.IsPaused;
 
         [Inject]
         private void Init(InputReader inputReader, ZenjectSceneLoader sceneLoader, DialogueController dialogueController)
@@ -49,7 +50,7 @@ namespace Gameplay
 
         public bool TryStartDialogue(DialogueSO dialogue)
         {
-            if (IsTransitioning || Mode != GameMode.Exploration || dialogue == null || _dialogueController.IsPlaying ||
+            if (IsPaused || IsTransitioning || Mode != GameMode.Exploration || dialogue == null || _dialogueController.IsPlaying ||
                 _inputReader.CurrentActionMapType != ActionMapType.Player)
                 return false;
 
@@ -117,7 +118,7 @@ namespace Gameplay
 
         public async UniTask<bool> EnterBattle(BattleEncounter encounter)
         {
-            if (IsTransitioning || Mode != GameMode.Exploration || encounter == null || !encounter.IsConfigured || encounter.IsCompleted)
+            if (IsPaused || IsTransitioning || Mode != GameMode.Exploration || encounter == null || !encounter.IsConfigured || encounter.IsCompleted)
                 return false;
 
             if (!Application.CanStreamedLevelBeLoaded(battleSceneName))
@@ -172,7 +173,7 @@ namespace Gameplay
 
         public async UniTask<bool> ReturnToExploration()
         {
-            if (IsTransitioning || Mode != GameMode.Battle || _battleController.Phase != BattlePhase.Finished)
+            if (IsPaused || IsTransitioning || Mode != GameMode.Battle || _battleController.Phase != BattlePhase.Finished)
                 return false;
 
             IsTransitioning = true;

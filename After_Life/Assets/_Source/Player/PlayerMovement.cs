@@ -67,6 +67,9 @@ namespace Player
             if (_inputReader == null || !_agent.isActiveAndEnabled || !_agent.isOnNavMesh)
                 return;
 
+            if (_inputReader.IsPaused)
+                return;
+
             if (_inputReader.GameInput == null || _inputReader.CurrentActionMapType != ActionMapType.Player)
             {
                 StopMovement();

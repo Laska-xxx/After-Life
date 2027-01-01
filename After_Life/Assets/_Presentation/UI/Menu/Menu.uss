@@ -1,0 +1,145 @@
+.menu-screen {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    align-items: center;
+    justify-content: center;
+    color: rgb(240, 237, 225);
+    background-color: rgb(20, 23, 26);
+}
+
+.pause-screen {
+    display: none;
+    background-color: rgba(8, 11, 14, 0.84);
+}
+
+.menu-panel {
+    width: 650px;
+    height: 760px;
+    max-width: 90%;
+    max-height: 90%;
+    padding: 160px 80px 80px;
+    align-items: center;
+    justify-content: center;
+}
+
+.pause-panel {
+    padding-top: 135px;
+}
+
+.menu-frame {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-image: url("../../Art/UI/Battle/ui_infotable_fight.png");
+    background-size: 100% 100%;
+}
+
+.game-title {
+    font-size: 68px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(211, 191, 140);
+    margin-bottom: 12px;
+}
+
+.menu-title {
+    font-size: 50px;
+    -unity-text-align: middle-center;
+    color: rgb(211, 191, 140);
+    margin-bottom: 42px;
+}
+
+.menu-subtitle {
+    font-size: 26px;
+    -unity-text-align: middle-center;
+    color: rgb(172, 173, 168);
+    margin-bottom: 48px;
+}
+
+.menu-buttons {
+    width: 100%;
+}
+
+.menu-button {
+    height: 68px;
+    flex-shrink: 0;
+    margin: 8px 0;
+    padding: 10px 18px;
+    background-color: rgb(34, 38, 41);
+    color: rgb(240, 237, 225);
+    border-width: 2px;
+    border-color: rgb(110, 108, 99);
+    border-radius: 3px;
+    font-size: 28px;
+    -unity-text-align: middle-center;
+}
+
+.menu-button:hover, .menu-button:focus {
+    background-color: rgb(58, 55, 43);
+    border-color: rgb(211, 191, 140);
+    color: rgb(255, 242, 207);
+}
+
+.menu-button:active {
+    background-color: rgb(82, 72, 44);
+}
+
+.menu-button:disabled {
+    opacity: 0.45;
+}
+
+.menu-status {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 3%;
+    font-size: 24px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: rgb(211, 191, 140);
+}
+
+.confirmation-screen {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.confirmation-panel {
+    width: 780px;
+    max-width: 90%;
+    padding: 40px;
+    border-width: 2px;
+    border-color: rgb(185, 164, 117);
+    background-color: rgb(25, 28, 31);
+}
+
+.confirmation-message {
+    font-size: 28px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 28px;
+}
+
+.confirmation-buttons {
+    flex-direction: row;
+}
+
+.confirmation-buttons > .menu-button {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-left: 8px;
+    margin-right: 8px;
+    font-size: 25px;
+}
